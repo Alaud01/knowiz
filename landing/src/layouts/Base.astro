@@ -2,6 +2,7 @@
 import '../styles/site.css'
 import light from '../../../src/renderer/src/assets/knowiz-wordmark-light.svg?url'
 import dark from '../../../src/renderer/src/assets/knowiz-wordmark-dark.svg?url'
+import favicon from '../scripts/favicon.js?raw'
 import reveal from '../scripts/reveal.js?raw'
 import { REPO, to } from '../data/site'
 
@@ -32,7 +33,8 @@ const current = (href: string) => (href === active ? 'page' : undefined)
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/svg+xml" href={to('favicon.svg')} />
+    <link rel="icon" type="image/svg+xml" href={to('favicon-light.svg')} data-dark={to('favicon-dark.svg')} />
+    <script is:inline set:html={favicon} />
     {!indexed && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
