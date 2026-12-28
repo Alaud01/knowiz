@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro'
 import Terminal from '../components/Terminal.astro'
-import { REPO, files, release, requirements, to } from '../data/site'
+import Apple from '../assets/logos/apple.svg'
+import Debian from '../assets/logos/debian.svg'
+import Linux from '../assets/logos/linux.svg'
+import Ubuntu from '../assets/logos/ubuntu.svg'
+import { REPO, files, release, to } from '../data/site'
 
 const source = `git clone https://github.com/Alaud01/knowiz.git
 cd knowiz
@@ -15,6 +19,12 @@ sudo apt install ./release/Knowiz-amd64.deb`
 const linux = `${source}
 pnpm dist:linux
 ./release/Knowiz-x86_64.AppImage`
+
+const systems = [
+  { name: 'Mac', needs: 'macOS 13 or later', Logo: Apple },
+  { name: 'Linux', needs: '64-bit Intel or AMD', Logo: Linux },
+].map((system) => ({ ...system, builds: release?.builds.filter(({ file }) => files[file].system === system.name) ?? [] }))
+const released = release && new Date(release.date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 ---
 
 <Base
@@ -23,24 +33,39 @@ pnpm dist:linux
     ? `Download Knowiz ${release.version} for Mac or Linux, or build it from source.`
     : 'Build Knowiz from source on Mac or Linux. Free and open source under the MIT license.'}
 >
-  <section class="wrap page">
+  <section class="wrap page download">
     <div class="eyebrow">Free · MIT License</div>
     <h1>Get Knowiz for Mac and Linux</h1>
     {
       release ? (
         <>
           <p class="lede">
-            Version {release.version}, released <time datetime={release.date}>{release.date}</time>. Requires {requirements}.
+            Version {release.version}, released <time datetime={release.date}>{released}</time>.
           </p>
           <div class="builds">
-            {release.builds.map(({ file, sha256 }) => (
+            {systems.map(({ name, needs, Logo, builds }) => (
               <div>
-                <h2>{files[file].label}</h2>
-                <a class="btn primary" href={to(`get/${file}`)}>
-                  Download {files[file].name.slice(files[file].name.lastIndexOf('.'))}
-                </a>
-                <div>SHA-256</div>
-                <code>{sha256}</code>
+                <div class="system">
+                  <Logo aria-hidden="true" />
+                  <div>
+                    <h2>{name}</h2>
+                    <p>{needs}</p>
+                  </div>
+                </div>
+                <ul>
+                  {builds.map(({ file }) => (
+                    <li>
+                      <div>
+                        <h3>{files[file].label}</h3>
+                        <p>
+                          {files[file].hint}
+                          {file === 'deb' && <><Ubuntu aria-hidden="true" /><Debian aria-hidden="true" /></>}
+                        </p>
+                      </div>
+                      <a class="btn primary" href={to(`get/${file}`)} aria-label={`Download for ${name}, ${files[file].label}`}>Download</a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
@@ -48,6 +73,17 @@ pnpm dist:linux
             Not sure which Mac you have? Choose Apple menu › About This Mac. A chip named M1 or later is Apple silicon.{' '}
             <a href={`${REPO}/releases`}>Release notes ↗</a>
           </p>
+          <details class="hashes">
+            <summary>Verify a download (SHA-256)</summary>
+            <dl>
+              {release.builds.map(({ file, sha256 }) => (
+                <>
+                  <dt>{files[file].name}</dt>
+                  <dd><code>{sha256}</code></dd>
+                </>
+              ))}
+            </dl>
+          </details>
           <div class="prose">
             <h2>Open it for the first time</h2>
             <h3>On a Mac</h3>

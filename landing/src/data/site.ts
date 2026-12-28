@@ -5,10 +5,10 @@ export const to = (path = '') => import.meta.env.BASE_URL.replace(/\/?$/, '/') +
 
 /** Files a release can include, named as electron-builder writes them. */
 export const files = {
-  arm64: { label: 'Mac with Apple silicon', name: 'Knowiz-arm64.dmg' },
-  x64: { label: 'Mac with Intel', name: 'Knowiz-x64.dmg' },
-  deb: { label: 'Ubuntu and Debian', name: 'Knowiz-amd64.deb' },
-  appimage: { label: 'Other Linux', name: 'Knowiz-x86_64.AppImage' },
+  arm64: { system: 'Mac', label: 'Apple silicon', hint: 'M1 chip or later', name: 'Knowiz-arm64.dmg' },
+  x64: { system: 'Mac', label: 'Intel', hint: 'Core or Xeon chip', name: 'Knowiz-x64.dmg' },
+  deb: { system: 'Linux', label: 'Ubuntu and Debian', hint: '.deb package', name: 'Knowiz-amd64.deb' },
+  appimage: { system: 'Linux', label: 'Other distributions', hint: '.AppImage, for Fedora and others', name: 'Knowiz-x86_64.AppImage' },
 }
 
 export interface Release {
