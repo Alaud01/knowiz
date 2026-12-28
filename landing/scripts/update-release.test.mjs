@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fileUrl, files, release } from '../src/data/site.ts'
+import { failing } from './check-downloads.mjs'
 import { describe } from './update-release.mjs'
 
 const names = Object.values(files).map(({ name }) => name)
@@ -26,4 +27,19 @@ test('the site offers one download for each system, all from its release', () =>
     assert.match(sha256, /^[0-9a-f]{64}$/)
     assert.equal(fileUrl(release.version, file), `https://github.com/Alaud01/knowiz/releases/download/v${release.version}/${files[file].name}`)
   }
+})
+
+test('live links must reach exactly their own file', async (t) => {
+  const { version } = release
+  let wrong = null
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const file = url.split('/').pop()
+    if (wrong === 'offline') throw new Error('offline')
+    return new Response(null, { status: 302, headers: { location: fileUrl(version, file === wrong ? 'arm64' : file) } })
+  })
+  assert.deepEqual(await failing('live'), [])
+  wrong = 'x64' // the right release, but the build for another Mac
+  assert.deepEqual(await failing('live'), ['x64'])
+  wrong = 'offline'
+  assert.deepEqual(await failing('live'), Object.keys(files))
 })

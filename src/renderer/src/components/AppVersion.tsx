@@ -70,9 +70,9 @@ export function VersionCheck() {
         <div className="text-sm font-medium">Knowiz {version.current}</div>
         <div role="status" className="mt-0.5 text-xs leading-relaxed text-faint">
           {state === 'checking' ? 'Checking…'
-            : state === 'failed' ? 'Could not check. Try again when you’re online.'
-              : state === 'unopened' ? 'Could not open the download page in your browser.'
-                : version.latest ? `Version ${version.latest} is available.`
+            : state === 'unopened' ? 'Could not open the download page in your browser.'
+              : version.latest ? `Version ${version.latest} is available.`
+                : state === 'failed' ? 'Could not check. Try again when you’re online.'
                   : state === 'current' ? 'You have the latest version.' : ''}
         </div>
       </div>

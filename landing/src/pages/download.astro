@@ -62,7 +62,7 @@ const released = release && new Date(release.date).toLocaleDateString('en-US', {
                           {file === 'deb' && <><Ubuntu aria-hidden="true" /><Debian aria-hidden="true" /></>}
                         </p>
                       </div>
-                      <a class="btn primary" href={to(`get/${file}`)} aria-label={`Download for ${name}, ${files[file].label}`}>Download</a>
+                      <a class="btn primary" href={to(`get/${file}?v=${release?.version}`)} aria-label={`Download for ${name}, ${files[file].label}`}>Download</a>
                     </li>
                   ))}
                 </ul>

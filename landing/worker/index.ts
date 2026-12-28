@@ -9,15 +9,20 @@ interface Env {
 
 const bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless/i
 
-/** /get/<file> adds one to today's count, then sends the visitor to the file on GitHub. */
+/**
+ * /get/<file> adds one to today's count, then sends the visitor to the file on GitHub. The Download
+ * page adds ?v= with the version it shows. If a newer one is out by the time it is clicked, the page
+ * opens again, so nobody gets a file that differs from the version and hash they were shown.
+ */
 export const handle = (request: Request, env: Pick<Env, 'DB'>, ctx: Pick<ExecutionContext, 'waitUntil'>, release = current) => {
-  const { pathname, origin } = new URL(request.url)
+  const { pathname, origin, searchParams } = new URL(request.url)
   const file = pathname.slice('/get/'.length).replace(/\/$/, '')
   if (!Object.hasOwn(files, file)) return new Response('Not found', { status: 404 })
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
 
   const key = file as keyof typeof files
-  const published = release?.builds.some((build) => build.file === key)
+  const shown = searchParams.get('v')
+  const published = release?.builds.some((build) => build.file === key) && (shown === null || shown === release.version)
   const location = release && published ? fileUrl(release.version, key) : `${origin}/download/`
 
   const headers = request.headers

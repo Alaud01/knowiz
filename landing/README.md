@@ -53,7 +53,7 @@ pnpm exec wrangler d1 execute knowiz-downloads --remote --file worker/schema.sql
 
 ## Count downloads
 
-Download buttons link to `/get/<file>`, such as `/get/arm64`. `worker/index.ts` adds one to that day's total for the version and file, then redirects to the file on GitHub. It stores no IP address, cookie or other visitor information.
+Download buttons link to `/get/<file>`, such as `/get/arm64`. Without `?v=`, a link always goes to the current release. `worker/index.ts` adds one to that day's total for the version and file, then redirects to the file on GitHub. It stores no IP address, cookie or other visitor information.
 
 There are two numbers, and they answer different questions:
 
@@ -68,7 +68,7 @@ Neither number is unique people or installs. Running from source is not counted.
 
 ## Publish a release
 
-Publishing a GitHub release updates the site by itself. The Website release workflow checks the files, writes `src/data/release.json` with `scripts/update-release.mjs` and pushes it to `main`, which deploys. The version, hashes and links always change together, so a visitor never gets a file that does not match its hash. See [the release instructions](../RELEASING.md).
+Publishing a GitHub release updates the site by itself. The Website release workflow checks the files, writes `src/data/release.json` with `scripts/update-release.mjs` and pushes it to `main`, which deploys. The version, hashes and links change together. If someone clicks Download on a page that was opened before the change, the page opens again with the new version. See [the release instructions](../RELEASING.md).
 
 ## Add an example
 
