@@ -17,7 +17,7 @@ for (const page of pages) {
   const links = page.endsWith('.css')
     ? [...text.matchAll(/url\(["']?([^"')]+)/g)].map((match) => match[1])
     : page.endsWith('.xml') ? [...text.matchAll(/<loc>([^<]+)/g)].map((match) => match[1])
-    : [...text.matchAll(/property="og:(image|url)" content="([^"]*)"/g), ...text.matchAll(/\s(href|src|srcset|poster)="([^"]*)"/g)].flatMap(([, name, value]) =>
+    : [...text.matchAll(/property="og:(image|url)" content="([^"]*)"/g), ...text.matchAll(/\s(href|data-light|data-dark|src|srcset|poster)="([^"]*)"/g)].flatMap(([, name, value]) =>
         name === 'srcset' ? value.split(',').map((part) => part.trim().split(/\s+/)[0]) : [value])
   for (const link of new Set(links)) {
     const url = new URL(link.replaceAll('&amp;', '&'), from)

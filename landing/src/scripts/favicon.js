@@ -1,10 +1,14 @@
-// Match the tab icon to the system theme. Browsers do not reliably update an icon that relies on
-// its own media query, or on the link's, so the link is swapped whenever the theme changes.
+// Match the tab icon to the system theme. favicon.svg adapts by itself without JavaScript, but
+// browsers do not reliably redraw it when the theme changes. A new link makes them load the icon again.
 ;(() => {
-  const icon = document.querySelector('link[rel="icon"]')
-  const light = icon.getAttribute('href')
+  let icon = document.querySelector('link[rel="icon"][data-dark]')
   const appearance = matchMedia('(prefers-color-scheme: dark)')
-  const sync = () => icon.setAttribute('href', appearance.matches ? icon.dataset.dark : light)
+  const sync = () => {
+    const next = icon.cloneNode()
+    next.href = appearance.matches ? icon.dataset.dark : icon.dataset.light
+    icon.replaceWith(next)
+    icon = next
+  }
   appearance.addEventListener('change', sync)
   sync()
 })()
