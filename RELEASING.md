@@ -12,8 +12,8 @@
 1. Set `version` in `package.json` and merge it to `main`.
 2. Tag that commit and push the tag: `git tag v1.0.0 && git push origin v1.0.0`. The Release workflow builds the four downloads, installs or mounts each one, checks that it opens, and drafts a GitHub release with the files and their `SHA256SUMS`. The Intel and Apple silicon builds each run on a matching Mac.
 3. Edit the draft's notes and publish it. Installed copies then show a notice within about a day, and its Download button opens this release page, so keep the install steps from `.github/release-notes.md`. Pre-releases are not announced. The repository must be public, or visitors get a 404 from every download.
-4. Copy the version, date and hashes into `release` in `landing/src/data/site.ts` and merge. The website then links to the files.
-5. Check each `https://knowiz.org/get/<file>` link while signed out of GitHub, and compare a downloaded file with its hash.
+4. The Website release workflow then checks the published files against `SHA256SUMS`, updates `landing/src/data/release.json` on `main`, and waits until all four download links on knowiz.org reach the new version. If it fails, the website keeps its previous links. Fix the release, then run the workflow again from the Actions tab.
+5. Download a file from the website while signed out of GitHub and open it.
 
 If GitHub has no free Apple silicon runner, the `mac-arm64` job is cancelled and no draft is made. Rerun it, or build that DMG on an Apple silicon Mac from a clean checkout of the tag, run `scripts/smoke-macos.sh` on it, and create the draft with the other files from the run.
 

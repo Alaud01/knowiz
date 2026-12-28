@@ -9,7 +9,7 @@ pnpm --filter knowiz-landing build    # writes landing/dist and checks every int
 pnpm --filter knowiz-landing typecheck
 ```
 
-`pnpm --filter knowiz-landing test` checks the download counter.
+`pnpm --filter knowiz-landing test` checks the download counter and release updates.
 
 The site runs on Cloudflare (see [Hosting](#hosting)). These variables matter only when building for another address:
 
@@ -22,7 +22,8 @@ The site runs on Cloudflare (see [Hosting](#hosting)). These variables matter on
 
 - `src/pages/`: Home, Download, Docs, Examples and 404
 - `src/docs/`: the docs, one Markdown file per page. Add a new page to `src/data/docs.ts`, which sets the order. Link to other pages as `/docs/matrix/`
-- `src/data/site.ts`: repository link and the current release
+- `src/data/site.ts`: repository link and the files in a release
+- `src/data/release.json`: the release the site links to
 - `src/data/examples.ts`: published examples
 - `src/pages/examples/reader.js.ts` bundles the app’s citation chips, contents rail and paper drawer from `../src/renderer/src/exampleBrief.tsx`. The static Brief supplies the article and app CSS. The browser adapter opens source links without Electron.
 - `src/components/demos/`: the Atlas, Brief and Matrix demos on Home. Timing is in `src/scripts/demos.js` and the papers come from the urban heat example's `matrix.csv`
@@ -67,7 +68,7 @@ Neither number is unique people or installs. Running from source is not counted.
 
 ## Publish a release
 
-The Download page explains how to run from source until `release` is set in `src/data/site.ts`. After following [the release instructions](../RELEASING.md), add the version, date and SHA-256 for each published file. Home and Download then switch to download links.
+Publishing a GitHub release updates the site by itself. The Website release workflow checks the files, writes `src/data/release.json` with `scripts/update-release.mjs` and pushes it to `main`, which deploys. The version, hashes and links always change together, so a visitor never gets a file that does not match its hash. See [the release instructions](../RELEASING.md).
 
 ## Add an example
 

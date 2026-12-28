@@ -1,0 +1,56 @@
+# When a release is published, points the website's download links at it. Cloudflare deploys the push.
+# If it fails, the website keeps its previous, working links. Fix the release and run it by hand.
+name: Website release
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: website-release
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main # a release event would otherwise check out its tag
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check the latest release and update the website
+        run: |
+          gh release view --json tagName,publishedAt > "$RUNNER_TEMP/release.json"
+          tag=$(jq -r .tagName "$RUNNER_TEMP/release.json")
+          published=$(jq -r .publishedAt "$RUNNER_TEMP/release.json")
+          gh release download "$tag" --dir "$RUNNER_TEMP/files"
+          (cd "$RUNNER_TEMP/files" && sha256sum --check --strict SHA256SUMS)
+          node landing/scripts/update-release.mjs "$tag" "$published" "$RUNNER_TEMP/files/SHA256SUMS"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Push the change
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "Point the website at Knowiz ${TAG#v}"
+          git pull --rebase
+          git push
+      - name: Wait until every live link reaches the release
+        run: |
+          for file in arm64 x64 deb appimage; do
+            # HEAD requests are not counted as downloads.
+            until curl -sI "https://knowiz.org/get/$file" | grep -i '^location:' | grep -qF "/releases/download/$TAG/"; do
+              echo "Waiting for $file"
+              sleep 15
+            done
+            curl -fsSIL -o /dev/null "https://knowiz.org/get/$file"
+            echo "$file: $TAG"
+          done
