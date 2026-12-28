@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Build Knowiz from source on macOS or Linux, run your first research search in Demo mode, and choose an AI provider.
+description: Install Knowiz on macOS or Linux, run your first research search in Demo mode, and choose an AI provider.
 summary: Knowiz searches scholarly literature and turns one research question into a map, a cited survey, and a comparison table.
 ---
 
@@ -16,13 +16,13 @@ You also get a shared [Chat](/docs/chat/) across all three views, a local [Libra
 
 ## Install Knowiz
 
-Ready-made downloads are not available yet. For now, you build Knowiz from source on macOS 13 or later, or on 64-bit Intel or AMD Linux. You need Node.js 22.13 or later, Git, and pnpm 12.27.0.
+Get Knowiz from the [Download](/download/) page. It runs on macOS 13 or later, and on 64-bit Intel or AMD Linux.
 
-- **macOS:** clone the repository, install dependencies, and start Knowiz with `pnpm dev`.
-- **Ubuntu or Debian:** build and install the `.deb` package so Chromium's sandbox works with AppArmor.
-- **Other Linux distributions:** build and run the `.AppImage`.
+- **macOS:** open the `.dmg` for your chip and drag Knowiz to Applications. The first time, macOS blocks it because it isn't notarized by Apple yet. Click **Open Anyway** in **System Settings › Privacy & Security**.
+- **Ubuntu or Debian:** install the `.deb` with `sudo apt install ./Knowiz-amd64.deb`. It sets up the AppArmor profile that Chromium's sandbox needs.
+- **Other Linux distributions:** make the `.AppImage` executable with `chmod +x`, then run it.
 
-See the [Download](/download/) page for the exact terminal commands for each platform, or view the source on [GitHub](https://github.com/Alaud01/knowiz).
+The Download page also explains how to build Knowiz yourself. View the source on [GitHub](https://github.com/Alaud01/knowiz).
 
 ## Start in Demo mode
 
