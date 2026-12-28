@@ -50,6 +50,11 @@ export function NewVersionNotice({ onError }: { onError: (message: string) => vo
 export function VersionCheck() {
   const version = useAppVersion()
   const [state, setState] = useState<'idle' | 'checking' | 'current' | 'failed' | 'unopened'>('idle')
+  // A release found by an automatic check outdates what the last manual check said.
+  const latest = version?.latest
+  useEffect(() => {
+    if (latest) setState((s) => (s === 'checking' ? s : 'idle'))
+  }, [latest])
   if (!version) return null
   const check = async () => {
     setState('checking')
