@@ -9,6 +9,10 @@ Type a topic or a specific research problem. Knowiz searches the scholarly liter
 
 To read a saved topic in Claude Code, see the [optional local MCP connector](CLAUDE-MCP.md).
 
+## Install
+
+Download Knowiz for Mac or Linux from [knowiz.org](https://knowiz.org/download/) or [GitHub releases](https://github.com/Alaud01/knowiz/releases). The Mac app isn't notarized by Apple yet, so the first time you open it, click **Open Anyway** in **System Settings › Privacy & Security**.
+
 ## Run from source
 
 Knowiz runs on macOS 13 or later and 64-bit Intel or AMD Linux. Start in **Demo mode** to try all three views with live literature searches and keyword analysis. For model-generated results, choose a provider in **Settings**.

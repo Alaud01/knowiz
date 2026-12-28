@@ -48,6 +48,26 @@ pnpm dist:linux
             Not sure which Mac you have? Choose Apple menu › About This Mac. A chip named M1 or later is Apple silicon.{' '}
             <a href={`${REPO}/releases`}>Release notes ↗</a>
           </p>
+          <div class="prose">
+            <h2>Open it for the first time</h2>
+            <h3>On a Mac</h3>
+            <p>Open the .dmg and drag Knowiz to Applications. Knowiz isn’t notarized by Apple yet, so macOS blocks it the first time:</p>
+            <ol>
+              <li>Open Knowiz, then close the warning.</li>
+              <li>Go to System Settings › Privacy & Security and scroll down to Security.</li>
+              <li>Next to the message about Knowiz, click <strong>Open Anyway</strong> and confirm.</li>
+            </ol>
+            <p>You only need to do this once for each version you download.</p>
+
+            <h3>On Ubuntu or Debian</h3>
+            <p>Run this in the folder with the download. Then open Knowiz from your app menu.</p>
+            <Terminal code="sudo apt install ./Knowiz-amd64.deb" />
+
+            <h3>On other Linux distributions</h3>
+            <p>Run these commands in the folder with the download. The last one opens Knowiz.</p>
+            <Terminal code={'chmod +x Knowiz-x86_64.AppImage\n./Knowiz-x86_64.AppImage'} />
+            <p>To update later, download the new version and install it the same way. Your topics are kept.</p>
+          </div>
         </>
       ) : (
         <p class="lede">

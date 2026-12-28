@@ -15,6 +15,8 @@
 4. Copy the version, date and hashes into `release` in `landing/src/data/site.ts` and merge. The website then links to the files.
 5. Check each `https://knowiz.org/get/<file>` link while signed out of GitHub, and compare a downloaded file with its hash.
 
+If GitHub has no free Apple silicon runner, the `mac-arm64` job is cancelled and no draft is made. Rerun it, or build that DMG on an Apple silicon Mac from a clean checkout of the tag, run `scripts/smoke-macos.sh` on it, and create the draft with the other files from the run.
+
 To build locally instead, use `pnpm dist:mac` (add `--arm64 --x64` for both chips) and `pnpm dist:linux`. `scripts/smoke-macos.sh` and `pnpm smoke:linux` check the results.
 
 ## Mac signing
