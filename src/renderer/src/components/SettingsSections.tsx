@@ -258,7 +258,7 @@ export function UpdateDefaults({ s, update }: SectionProps) {
       <div className={card}>
         <VersionCheck />
         <SettingRow title="Check automatically"
-          sub="Asks GitHub for the latest version when Knowiz opens and about once a day. Nothing about you or your research is sent, but GitHub sees your IP address. You download and install new versions yourself.">
+          sub="The installed app asks GitHub for the latest version when it opens and about once a day. Nothing about you or your research is sent, but GitHub sees your IP address. You download and install new versions yourself.">
           <Toggle on={s.checkForUpdates} label="Check for new versions automatically" onChange={(checkForUpdates) => void update({ checkForUpdates })} />
         </SettingRow>
       </div>
