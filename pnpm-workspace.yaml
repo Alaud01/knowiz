@@ -1,0 +1,59 @@
+# pnpm settings (pnpm 11+ reads project settings from this file, not .npmrc).
+packages:
+  - landing
+
+# Supply-chain hardening: see https://pnpm.io/supply-chain-security
+
+# Only install versions that have been public for at least 7 days, so a
+# freshly published malicious release is usually caught and pulled first.
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude:
+  # Security release: backports Chromium/V8/Skia fixes. Electron publishes from CI
+  # with provenance, and the runtime renders remote content, so patch promptly.
+  - electron@45.7.0
+
+# Fail if a package's publishing trust drops (e.g. it was published with
+# provenance before and suddenly isn't, a common sign of a hijacked account).
+trustPolicy: no-downgrade
+
+# Transitive deps may not pull code from git repos or arbitrary tarball URLs.
+blockExoticSubdeps: true
+
+# Dependency install scripts are denied unless reviewed and listed here.
+# Nothing currently needs one: Electron 45 downloads (and checksum-verifies)
+# its binary on first launch instead of in a postinstall script.
+strictDepBuilds: true
+allowBuilds:
+  esbuild: false # Wrangler: the binary ships as an optional dependency
+  workerd: false # same
+  electron-winstaller: false # Windows installer helper; not needed for macOS builds
+
+# Pin exact versions when adding dependencies.
+saveExact: true
+
+audit:
+  level: moderate
+
+overrides:
+  # Patched versions of vulnerable transitive deps in electron-builder 26's packaging
+  # toolchain (dev-only; never shipped in the app). electron-builder 27 adopts these
+  # majors itself; drop these overrides once it is stable.
+  'tar@<8.0.2': ^8.0.2 # GHSA-xm6h-2993-3ch9 and related DoS advisories
+  'minimatch@<11.0.8': ^11.0.8
+  'glob@<14.0.6': ^14.0.6 # GHSA-c6wh-w8c3-cv3g
+  'semver@>=7.0.0 <7.8.6': ^7.8.6 # GHSA-rfgr-cjwv-66j6
+
+  # Use the user's installed Claude Code CLI instead of bundled binaries.
+  '@anthropic-ai/claude-agent-sdk-darwin-arm64': '-'
+  '@anthropic-ai/claude-agent-sdk-darwin-x64': '-'
+  '@anthropic-ai/claude-agent-sdk-linux-arm64': '-'
+  '@anthropic-ai/claude-agent-sdk-linux-arm64-musl': '-'
+  '@anthropic-ai/claude-agent-sdk-linux-x64': '-'
+  '@anthropic-ai/claude-agent-sdk-linux-x64-musl': '-'
+  '@anthropic-ai/claude-agent-sdk-win32-arm64': '-'
+  '@anthropic-ai/claude-agent-sdk-win32-x64': '-'
+
+  # Website build only: Astro's SVG optimizer still asks for the older majors.
+  'domutils@<4.1.0': ^4.1.0 # GHSA-42h4-gpjh-8xhf and related DoS advisories
+  'css-what@<8.1.0': ^8.1.0 # GHSA-4x64-245j-54h4 and related DoS advisories

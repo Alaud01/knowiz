@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "knowiz",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "knowiz.org", "custom_domain": true }],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Everything else is served as a plain file without running the Worker.
+    "run_worker_first": ["/get/*", "/_astro/*.mp4"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "knowiz-downloads", "database_id": "9c4e6dfa-8aca-4888-8fbf-e83726ec9827" }],
+  // Branch previews have no database, so testing one never changes the counts.
+  "previews": {}
+}

@@ -1,0 +1,115 @@
+---
+import '../styles/site.css'
+import light from '../../../src/renderer/src/assets/knowiz-wordmark-light.svg?url'
+import dark from '../../../src/renderer/src/assets/knowiz-wordmark-dark.svg?url'
+import reveal from '../scripts/reveal.js?raw'
+import { REPO, to } from '../data/site'
+
+interface Props {
+  title: string
+  description: string
+  /** False for pages that have no address of their own, such as 404. */
+  indexed?: boolean
+}
+const { title, description, indexed = true } = Astro.props
+const canonical = indexed && Astro.site && new URL(Astro.url.pathname, Astro.site)
+const image = Astro.site && new URL(to('og.jpg'), Astro.site)
+const links = [
+  [to('docs/'), 'Docs'],
+  [to('docs/mcp/'), 'MCP'],
+  [to('examples/'), 'Examples'],
+]
+// The longest match wins, so MCP is not also marked as Docs.
+const active = links.map(([href]) => href).filter((href) => Astro.url.pathname.startsWith(href)).sort((a, b) => b.length - a.length)[0]
+const current = (href: string) => (href === active ? 'page' : undefined)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href={to('favicon.svg')} />
+    {!indexed && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Knowiz" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
+    {image && <meta property="og:image:alt" content="Knowiz. Make sense of the literature." />}
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href={to()}
+        ><picture
+          ><source media="(prefers-color-scheme: dark)" srcset={dark} /><img
+            class="logo"
+            src={light}
+            alt="Knowiz home"
+          /></picture
+        ></a
+      >
+      <nav aria-label="Main">
+        {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      </nav>
+      <a class="git" href={REPO}>GitHub ↗</a>
+      <a class="btn primary" href={to('download/')}>Get Knowiz</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Menu">
+          {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+          <a href={REPO}>GitHub ↗</a>
+        </nav>
+      </details>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <a href={to()}
+        ><picture
+          ><source media="(prefers-color-scheme: dark)" srcset={dark} /><img
+            class="logo"
+            src={light}
+            alt="Knowiz home"
+          /></picture
+        ></a
+      >
+      <nav aria-label="Footer">
+        <a href={to('download/')}>Download</a>
+        <a href={to('docs/')}>Docs</a>
+        <a href={to('examples/')}>Examples</a>
+        <a href={to('docs/privacy/')}>Privacy</a>
+        <a href={to('#faq')}>FAQ</a>
+        <a href={REPO}>GitHub ↗</a>
+        <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>Contribute ↗</a>
+        <a href={`${REPO}/blob/main/SECURITY.md`}>Security ↗</a>
+        <a href={`${REPO}/blob/main/LICENSE`}>MIT License ↗</a>
+      </nav>
+    </footer>
+    {/* Inline, so text is prepared before it is first painted. */}
+    <script is:inline set:html={reveal} />
+    <script>
+      // Close the small-screen menu after choosing a link or pressing Escape.
+      const menu = document.querySelector<HTMLDetailsElement>('.menu')!
+      menu.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) menu.open = false
+      })
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu.open) return
+        menu.open = false
+        menu.querySelector('summary')!.focus()
+      })
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target as Node)) menu.open = false
+      })
+    </script>
+  </body>
+</html>

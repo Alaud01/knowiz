@@ -1,0 +1,439 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/libre-baskerville/400.css';
+@import '@fontsource/libre-baskerville/400-italic.css';
+@import '@fontsource/libre-baskerville/700.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Palette — colorhunt.co/palette/f4f0ebd5b0b03b3b5e1a1d46
+ *   cream  #F4F0EB   rose  #D5B0B0   indigo  #3B3B5E   navy  #1A1D46
+ *
+ * Dark mode uses the same colour for every element, at the inverse brightness *as the eye
+ * sees it*: perceived lightness is flipped (Okhsl lightness l → 1 − l, ≈ CIELAB L*), while
+ * hue and relative saturation are kept. So near-black navy text becomes near-white text
+ * with the same navy tint, and contrast matches (text 15.7:1 light / 15.5:1 dark; accent
+ * 9.4:1 both). A naive HSL flip was not symmetric: it left dark text visibly periwinkle.
+ *   cream  #F4F0EB → #0A0806   page
+ *   navy   #121531 → #DFE2F0   text
+ *   indigo #3B3B5E → #AFB0C8   accent
+ *   rose   #D5B0B0 → #4F2E2F   highlight
+ * Surfaces are mixed from those with the same formulas in both themes (white ↔ black).
+ * Plain hex values are kept for tokens the graph canvas reads.
+ */
+:root {
+  --bg: #f4f0eb;
+  --ink: #121531;
+  --accent: #3b3b5e;
+  --highlight: #d5b0b0;
+  --lift: white; /* panels are a step further from the ink than the page */
+
+  --accent-ink: var(--bg);
+  --panel: color-mix(in oklab, var(--bg) 55%, var(--lift));
+  /* Cream shading only. Generate the matching dark values with scripts/invert_palette.py. */
+  --sidebar: #ebe7e2;
+  --navigation: #dbd7d2;
+  --raised: color-mix(in oklab, var(--bg) 92%, var(--accent));
+  --line: color-mix(in oklab, var(--bg) 85%, var(--accent));
+  --dim: color-mix(in oklab, var(--ink) 84%, var(--bg));
+  --faint: color-mix(in oklab, var(--ink) 70%, var(--bg));
+  --good: #406d54;
+  --bad: #964240;
+
+  /* Entity kinds (Atlas graph, legends, chips): muted mid-dark tones; dark mode uses their inverses */
+  --k-topic: #1a1d46;
+  --k-paper: #3b3b5e;
+  --k-author: #804242;
+  --k-method: #435489;
+  --k-algorithm: #406d54;
+  --k-dataset: #886530;
+  --k-concept: #6a637e;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Perceptual brightness inverses of the :root values above */
+  --bg: #0a0806;
+  --ink: #dfe2f0;
+  --accent: #afb0c8;
+  --highlight: #4f2e2f;
+  --lift: black;
+  --sidebar: #13110f;
+  --navigation: #211f1e;
+
+  --good: #5e9d7a;
+  --bad: #d56965;
+
+  --k-topic: #cfd3e9;
+  --k-paper: #afb0c8;
+  --k-author: #ce807e;
+  --k-method: #8c97b8;
+  --k-algorithm: #5e9d7a;
+  --k-dataset: #a37a3b;
+  --k-concept: #88829a;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Libre Baskerville', ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-navigation: var(--navigation);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-selected: var(--highlight);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-highlight: var(--highlight);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+
+  --color-k-topic: var(--k-topic);
+  --color-k-paper: var(--k-paper);
+  --color-k-author: var(--k-author);
+  --color-k-method: var(--k-method);
+  --color-k-algorithm: var(--k-algorithm);
+  --color-k-dataset: var(--k-dataset);
+  --color-k-concept: var(--k-concept);
+}
+
+/* Keep small labels and hover fills distinct on tinted surfaces. */
+.bg-navigation,
+.bg-sidebar {
+  --faint: color-mix(in oklab, var(--ink) 76%, var(--bg));
+  --raised: color-mix(in oklab, var(--surface) 90%, var(--accent));
+  --line: color-mix(in oklab, var(--surface) 82%, var(--accent));
+  --surface: var(--sidebar);
+}
+
+.bg-navigation {
+  --surface: var(--navigation);
+}
+
+/* Quieter grouping captions sit below section headings in the hierarchy. */
+@utility group-caption {
+  font-size: 12.5px;
+  font-weight: 520;
+  color: var(--faint);
+  line-height: 1.5;
+}
+
+@utility label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--dim);
+  letter-spacing: 0.005em;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html,
+body {
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  transition: background-color 150ms ease;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--highlight) 70%, transparent);
+}
+
+input,
+textarea,
+.selectable,
+article {
+  user-select: text;
+}
+
+:root {
+  --scrollbar-size: 10px;
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Balance the right scrollbar without moving the contents rail or the scrollbar. */
+.centered-scroll {
+  scrollbar-gutter: stable both-edges;
+}
+
+/* Brief and chat share a reading width. Docked chat uses its panel's available space. */
+:root {
+  --reading-width: 704px;
+}
+
+.reading-column {
+  width: calc(100% - 5rem);
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
+
+/* On narrow windows use the left margin before reducing the reading width.
+   The 40px trigger stays beside the scrollbar as the panel opens. */
+.brief-reader article.reading-column {
+  anchor-name: --brief-column;
+  --rail-space: 24px;
+  width: calc(100% - var(--rail-space) - 24px);
+  max-width: calc(var(--reading-width) + 32px);
+  padding-inline: 16px;
+  margin-right: max(calc(50% - var(--reading-width) / 2 - 16px), var(--rail-space));
+}
+
+.brief-contents:has([aria-expanded="true"]) + div > article.reading-column {
+  --rail-space: var(--contents-space, 234px);
+}
+
+/* With a paper open, centre the text in the space left of the drawer, narrowing it when that runs
+   out. Below a readable width it stays put and the drawer overlaps it. */
+.brief-reader[data-drawer-open] article.reading-column {
+  --rail-space: calc(var(--drawer-space) + 8px);
+  width: calc(100% - var(--rail-space) - 8px);
+  min-width: min(100%, 340px);
+  margin-right: max(calc((100% + var(--drawer-space)) / 2 - var(--reading-width) / 2 - 16px), var(--rail-space));
+}
+
+/* Long-form reading (Brief prototype and overviews) */
+.prose-brief p {
+  margin: 0 0 1em;
+}
+.prose-brief > :last-child {
+  margin-bottom: 0;
+}
+.prose-brief ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0 0 1em;
+}
+.prose-brief ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 0 0 1em;
+}
+.prose-brief li {
+  margin: 0.3em 0;
+}
+.prose-brief li::marker {
+  color: var(--faint);
+}
+.prose-brief strong {
+  font-weight: 550;
+  color: var(--ink);
+}
+.prose-brief em {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 35%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Blinking caret after the text of a chat reply that is still streaming. */
+.chat-caret > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  opacity: 0.5;
+  animation: chat-caret 1s steps(1) infinite;
+}
+@keyframes chat-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.atlas-caption {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--faint);
+  letter-spacing: 0;
+}
+
+/* Share the graph's soft edge with independently scrolling reading areas. */
+.atlas-graph canvas,
+.fade-scroll-top {
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 16%) 4px, rgb(0 0 0 / 84%) 12px, black 16px);
+}
+
+/* Start with the gradient above the viewport. Reveal it as content scrolls out. */
+.fade-scroll-top {
+  mask-size: 100% calc(100% + 16px);
+  mask-repeat: no-repeat;
+  mask-position: 0 -16px;
+  scroll-padding-top: 16px;
+  animation: reveal-top-fade linear both;
+  animation-timeline: scroll(self y);
+  animation-range: 0px 16px;
+}
+
+@keyframes reveal-top-fade {
+  from { mask-position: 0 -16px; }
+  to { mask-position: 0 0; }
+}
+
+/* Keep the sticky column labels sharp and fade the rows just below them. */
+.matrix-scroll thead::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(var(--bg), transparent);
+  opacity: 0;
+  animation: reveal-row-fade linear both;
+  animation-timeline: scroll(nearest y);
+  animation-range: 0px 16px;
+}
+
+@keyframes reveal-row-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* With a paper open in a narrow space, the pinned first column would leave no gap to read the rest. */
+.matrix-scroll {
+  container: matrix / inline-size;
+}
+@container matrix (width < 760px) {
+  [data-drawer-open] > .matrix-scroll :is(th, td):first-child {
+    position: static;
+  }
+}
+
+.setup-steps > li {
+  position: relative;
+  padding-left: 2rem;
+}
+.setup-steps > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--raised);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* The inspector and chat share a 5px gutter. Keep one resize handle and
+   mirror its highlight on the facing edge of the inspector. */
+[data-active-view="atlas"]:has([data-panel="atlas-inspector"]) {
+  & > [data-panel="atlas-chat"] > [role="separator"]::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 -5px;
+  }
+
+  & [data-panel="atlas-inspector"]::after {
+    content: '';
+    @apply pointer-events-none absolute -inset-y-px -right-px w-8 rounded-[inherit] border-r-2 border-transparent transition-colors;
+  }
+
+  &:has(> [data-panel="atlas-chat"] > [role="separator"]:hover) [data-panel="atlas-inspector"]::after {
+    @apply border-accent/40;
+  }
+
+  &:has(> [data-panel="atlas-chat"] > [role="separator"]:focus-visible) [data-panel="atlas-inspector"]::after {
+    @apply border-accent/60;
+  }
+
+  &:has(> [data-panel="atlas-chat"] > [role="separator"][data-dragging]) [data-panel="atlas-inspector"]::after {
+    @apply border-accent/70;
+  }
+}
+
+/* Reveal the history above the stationary composer. */
+.chat-popup {
+  max-height: calc(min(46dvh, 400px) + 2.5rem);
+}
+
+.chat-popup[inert] {
+  max-height: 0;
+  opacity: 0;
+}
+
+.contents-popup[inert] {
+  opacity: 0;
+  translate: 10px 0;
+}
+
+/* Only the trigger should intercept the pointer as the flyout recedes. */
+.brief-contents:has(.contents-popup[inert]) {
+  pointer-events: none;
+}
+.brief-contents > button {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brief-reader article.reading-column {
+    transition: width 180ms ease-out, margin-right 180ms ease-out;
+  }
+  .brief-reader:has([data-dragging]) article.reading-column {
+    transition: none;
+  }
+  .chat-dock {
+    transition: border-radius 200ms ease-out;
+  }
+  .chat-popup {
+    transition: max-height 260ms cubic-bezier(.22, .8, .25, 1), opacity 180ms ease-out;
+  }
+  .contents-popup {
+    transition: translate 200ms cubic-bezier(.22, .8, .25, 1), opacity 160ms ease-out;
+  }
+  .chat-popup[inert], .contents-popup[inert] {
+    transition-duration: 180ms, 130ms;
+  }
+  @starting-style {
+    .chat-popup { max-height: 0; opacity: 0; }
+    .contents-popup { translate: 10px 0; opacity: 0; }
+  }
+}

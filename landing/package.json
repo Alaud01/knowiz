@@ -1,0 +1,31 @@
+{
+  "name": "knowiz-landing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "test": "node --test worker/*.test.mjs",
+    "deploy": "SITE_URL=https://knowiz.org pnpm build && wrangler deploy",
+    "downloads": "wrangler d1 execute knowiz-downloads --remote --command \"SELECT day, version, file, count FROM downloads ORDER BY day DESC, file LIMIT 100\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/libre-baskerville": "5.3.0",
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@cloudflare/workers-types": "5.20261210.1",
+    "lucide-react": "1.87.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "wrangler": "4.174.0"
+  }
+}

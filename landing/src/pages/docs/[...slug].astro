@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { docUrl, groups, order, polish } from '../../data/docs'
+import '../../styles/docs.css'
+
+export const getStaticPaths = async () => {
+  const docs = await getCollection('docs')
+  const missing = [...order.filter((name) => !docs.some((doc) => doc.id === name)), ...docs.map((doc) => doc.id).filter((id) => !order.includes(id))]
+  if (missing.length) throw new Error(`src/docs and src/data/docs.ts disagree about: ${missing.join(', ')}`)
+  const titles = Object.fromEntries(docs.map((doc) => [doc.id, doc.data.title]))
+  return docs.map((doc) => ({ params: { slug: doc.id === order[0] ? undefined : doc.id }, props: { doc, titles } }))
+}
+const { doc, titles } = Astro.props
+const { headings } = await render(doc)
+const sections = headings.filter((heading) => heading.depth === 2)
+const at = order.indexOf(doc.id)
+const [previous, next] = [order[at - 1], order[at + 1]]
+---
+
+<Base title={`${doc.data.title} — Knowiz docs`} description={doc.data.description}>
+  <div class="docs wrap">
+    <details class="contents" open>
+      <summary>All docs</summary>
+      <nav aria-label="Docs">
+        {
+          groups.map((group) => (
+            <div>
+              <h2>{group.title}</h2>
+              <ul>
+                {group.pages.map((name) => (
+                  <li><a href={docUrl(name)} aria-current={name === doc.id ? 'page' : undefined}>{titles[name]}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </details>
+    <article>
+      <div class="eyebrow">{groups.find((group) => group.pages.includes(doc.id))!.title}</div>
+      <h1>{doc.data.title}</h1>
+      <p class="lede">{doc.data.summary}</p>
+      <div class="prose" set:html={polish(doc.rendered!.html)} />
+      <nav class="turn" aria-label="More docs">
+        {previous && <a href={docUrl(previous)}><small>Previous</small>{titles[previous]}</a>}
+        {next && <a class="next" href={docUrl(next)}><small>Next</small>{titles[next]}</a>}
+      </nav>
+    </article>
+    {
+      sections.length > 1 && (
+        <nav class="sections" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+  <script src="../../scripts/copy.ts"></script>
+  <script src="../../scripts/docs.ts"></script>
+</Base>

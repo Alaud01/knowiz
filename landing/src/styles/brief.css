@@ -1,0 +1,58 @@
+@import '@fontsource/libre-baskerville/latin-400.css';
+@import '@fontsource/libre-baskerville/latin-400-italic.css';
+@import '@fontsource/libre-baskerville/latin-700.css';
+
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; font-display: swap; src: url(@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); }
+/* The app export supplies the reader, citation, panel and typography styles. */
+.brief-reader button:not(:disabled) { cursor: pointer; }
+.brief-reader article button.text-left:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background-color: var(--raised);
+}
+.brief-reader dialog {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+  overflow: clip;
+}
+.brief-reader dialog::backdrop { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+[data-panel="brief-paper"] { max-width: calc(100% - 10px); overflow-wrap: break-word; }
+@media (max-width: 680px) {
+  .brief-reader article.reading-column {
+    margin-inline: 0;
+    width: 100%;
+    padding-inline: 18px 38px;
+  }
+  .brief-reader h1 { font-size: 30px; }
+  .brief-reader #compare > div { overflow-x: auto; }
+  .brief-reader .contents-popup { max-width: calc(100vw - 54px); }
+  [data-panel="brief-paper"] { width: calc(100% - 10px) !important; }
+  [data-panel="brief-paper"] [role=separator] { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief-reader article button { transition: color 180ms, background-color 180ms, border-color 180ms; }
+  .brief-reader dialog, .brief-reader dialog::backdrop { transition: opacity 200ms; }
+  .brief-reader dialog {
+    --offset: translateX(48px);
+    transition: transform 320ms cubic-bezier(.2,.8,.2,1), opacity 200ms;
+  }
+  .brief-reader dialog.closing {
+    transform: var(--offset);
+    opacity: 0;
+    transition-duration: 180ms;
+    transition-timing-function: ease-in;
+  }
+  .brief-reader dialog.closing::backdrop { opacity: 0; }
+  @starting-style {
+    .brief-reader dialog[open] { transform: var(--offset); opacity: 0; }
+    .brief-reader dialog[open]::backdrop { opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brief-reader .scroll-smooth { scroll-behavior: auto; }
+}

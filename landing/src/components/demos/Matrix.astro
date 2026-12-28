@@ -1,0 +1,43 @@
+---
+import Demo from './Demo.astro'
+import { papers } from '../../data/demo'
+
+const kept = papers.filter((p) => p.type === 'empirical study')
+// Locations as stated in the example's Data and TL;DR columns.
+const places: Record<number, string> = {
+  3: 'Rome, Italy',
+  7: 'Suburban Phoenix, Arizona',
+  9: '5,000 largest European cities',
+  12: 'Baltimore–Washington area',
+  16: 'Phoenix, Arizona',
+  20: 'Seven US cities',
+  21: 'Northeastern US cities',
+}
+const question = 'Where was it studied?'
+---
+
+<Demo
+  name="matrix"
+  chapters={['Line up the studies', 'Filter the table', 'Ask every paper']}
+  label="Matrix lists 24 papers in a table. Filtering by study type leaves eight empirical studies. Typing “Where was it studied?” adds a column that answers the question for each one."
+>
+  <div class="bar">
+    <span class="count"><span class="all">{papers.length} papers</span><span class="some">{kept.length} of {papers.length} papers</span></span>
+    <span class="chip" data-at="filter">Empirical study</span>
+    <span class="add" data-at="add"><span class="hint">+ Ask a question</span><span class="typed" data-type={question}>{question}</span></span>
+  </div>
+  <div class="table">
+    <div class="tr th"><span>Paper</span><span>TL;DR</span><span>Study type</span><span>Methodology</span><span class="new">{question}</span></div>
+    {
+      papers.map((p, i) => (
+        <div class:list={['tr', { drop: !kept.includes(p) }]} style={`--i:${i};--k:${kept.indexOf(p)}`}>
+          <span><b>{p.title}</b><small>{p.byline} · {p.year}</small></span>
+          <span><span class="clamp">{p.tldr}</span></span>
+          <span>{p.type}</span>
+          <span><span class="clamp">{p.methods.slice(0, 2).join(', ')}</span></span>
+          <span class="new"><span>{places[p.id] ?? 'Not stated in the abstract'}</span></span>
+        </div>
+      ))
+    }
+  </div>
+</Demo>

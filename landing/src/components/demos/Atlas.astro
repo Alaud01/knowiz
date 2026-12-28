@@ -1,0 +1,92 @@
+---
+import Demo from './Demo.astro'
+import { graph, paper } from '../../data/demo'
+
+const [W, H] = [760, 625]
+const { nodes, edges } = graph(W, H)
+const threads = [
+  'Urban trees, parks and green corridors',
+  'Water bodies and combined green and blue infrastructure',
+  'Reflective roofs, green roofs and building materials',
+  'Reflective and permeable pavements',
+]
+const kinds = [
+  ['paper', 'Papers'],
+  ['author', 'Authors'],
+  ['method', 'Methods'],
+  ['algorithm', 'Algorithms & models'],
+  ['dataset', 'Datasets'],
+]
+// The pavement papers, then the one that is opened and what it shares with others.
+const thread = new Set([7, 16, 18, 19, 23].map((id) => `paper:${id}`))
+const picked = paper(7)
+const links = [
+  { via: 'author:Ariane Middel', kind: 'Shared author', to: paper(16) },
+  { via: 'method:Computational fluid dynamics', kind: 'Shared method', to: paper(3) },
+]
+const near = new Set([`paper:${picked.id}`, ...links.flatMap((l) => [l.via, `paper:${l.to.id}`])])
+const focus = nodes.filter((n) => near.has(n.key))
+const mid = (axis: 'x' | 'y') => (Math.min(...focus.map((n) => n[axis])) + Math.max(...focus.map((n) => n[axis]))) / 2
+// Papers are labelled below and what they share above, so neighbouring labels stay apart.
+const lines = (label: string) => (label.length > 20 ? [label.slice(0, label.indexOf(' ')), label.slice(label.indexOf(' ') + 1)] : [label])
+const radius = (kind: string) => (kind === 'topic' ? 10 : kind === 'paper' ? 7 : 5)
+---
+
+<Demo
+  name="atlas"
+  chapters={['Map the field', 'Follow a thread', 'Find the link']}
+  label="Atlas maps 24 papers on urban heat. Choosing the pavements thread highlights five papers. Opening one shows it shares an author with a Phoenix field study and a method with a study of wind in Rome."
+>
+  <svg class="map" viewBox={`0 0 ${W} ${H}`}>
+    <g class="camera" style={`--fx:${mid('x')}px;--fy:${mid('y')}px`}>
+      {
+        edges.map(([a, b]) => (
+          <line
+            x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+            class:list={{ thread: a.kind === 'topic' && thread.has(b.key), near: near.has(a.key) && near.has(b.key) }}
+          />
+        ))
+      }
+      {
+        nodes.map((n, i) => (
+          <g
+            class:list={['node', n.kind, { thread: thread.has(n.key), near: near.has(n.key) }]}
+            data-at={n.key}
+            style={`--x:${n.x}px;--y:${n.y}px;--i:${i}`}
+          >
+            <circle r={radius(n.kind)} />
+            {(n.kind === 'topic' || (n.kind === 'paper' && (thread.has(n.key) || near.has(n.key)))) && (
+              <text y={radius(n.kind) + 15}>{n.label}</text>
+            )}
+            {n.kind !== 'paper' && near.has(n.key) && (
+              <text>{lines(n.label).map((line, l, all) => <tspan x="0" y={`${-0.9 - (all.length - 1 - l) * 1.15}em`}>{line}</tspan>)}</text>
+            )}
+          </g>
+        ))
+      }
+    </g>
+  </svg>
+  <div class="side">
+    <b>Show</b>
+    <ul class="kinds">
+      {kinds.map(([kind, name]) => <li><i class={kind} />{name}<span>{nodes.filter((n) => n.kind === kind).length}</span></li>)}
+    </ul>
+    <b>Research threads</b>
+    {threads.map((name, i) => <p class:list={['row', { pick: i === 3 }]} data-at={i === 3 ? 'thread' : undefined}>{name}</p>)}
+  </div>
+  <div class="panel">
+    <small>Paper</small>
+    <h4>{picked.title}</h4>
+    <small>{picked.byline} · {picked.year} · {picked.citations} cites</small>
+    <p>{picked.tldr}</p>
+    <b>Connects to</b>
+    {
+      links.map((link) => (
+        <div class="link">
+          <small><i class={link.via.split(':')[0]} />{link.kind}: {link.via.split(':')[1]}</small>
+          <span>{link.to.title}</span>
+        </div>
+      ))
+    }
+  </div>
+</Demo>

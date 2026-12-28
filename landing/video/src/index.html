@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Knowiz tour, source animation</title>
+<style>
+  @font-face { font-family: Inter; src: url(../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); font-weight: 100 900; }
+  @font-face { font-family: Libre; src: url(../../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #121531; }
+  #stage { position: absolute; inset: 0; overflow: hidden; font-family: Inter; }
+  .fill { position: absolute; inset: 0; overflow: hidden; }
+  .world { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 50%; }
+  .win { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #f3f0eb; border-radius: 21px; }
+  .win.shadow { box-shadow: 0 60px 130px #05071c66, 0 12px 30px #05071c33; }
+  .crop { position: absolute; background-repeat: no-repeat; }
+  .abs { position: absolute; }
+  .h { position: absolute; font: 400 176px/1.12 Libre; letter-spacing: -0.055em; white-space: nowrap; }
+  .h .line { display: block; }
+  .h .w { display: inline-block; overflow: hidden; padding: 0.08em 0.09em 0.24em; margin: -0.08em -0.09em -0.24em; vertical-align: top; }
+  .h .c { display: inline-block; }
+  #cursor { position: absolute; left: 0; top: 0; width: 46px; z-index: 50; transform-origin: 4px 3px; filter: drop-shadow(0 5px 8px #05071c55); }
+  svg { display: block; overflow: visible; }
+</style>
+<div id="stage"></div>
+<script src="film.js"></script>

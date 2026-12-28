@@ -1,0 +1,54 @@
+---
+import atlasDay from './tide-atlas.avif'
+import atlasNight from './tide-atlas-dark.avif'
+import briefDay from './tide-brief.avif'
+import briefNight from './tide-brief-dark.avif'
+import matrixDay from './tide-matrix.avif'
+import matrixNight from './tide-matrix-dark.avif'
+
+interface Props {
+  name: 'atlas' | 'brief' | 'matrix'
+  /** Describes the whole demo to people who cannot see it. */
+  label: string
+  /** Chapter names. Their start times are in scripts/demos.js. */
+  chapters: string[]
+}
+const { name, label, chapters } = Astro.props
+// Rendered finished, so the page is complete without JavaScript or motion.
+const done = 's1 s2 s3 s4 s5 s6'
+const frames = {
+  atlas: { day: atlasDay, night: atlasNight },
+  brief: { day: briefDay, night: briefNight },
+  matrix: { day: matrixDay, night: matrixNight },
+}
+const art = frames[name]
+---
+
+<div class:list={['demo', name, done]} data-demo={name}>
+  <div class="frame">
+    <picture class="tide" aria-hidden="true">
+      <source srcset={art.night.src} media="(prefers-color-scheme: dark)" type="image/avif" />
+      <img
+        src={art.day.src}
+        alt=""
+        width={art.day.width}
+        height={art.day.height}
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+      />
+    </picture>
+    <div class="stage" role="img" aria-label={label}>
+      <div class="screen" aria-hidden="true">
+        <slot />
+        <svg class="cursor" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 2.9 6.3 2.9-1.3-2.9-6.2 6.3-.5z"></path></svg>
+      </div>
+    </div>
+  </div>
+  <div class="controls" hidden>
+    {chapters.map((chapter) => <button type="button" data-chapter>{chapter}</button>)}
+    <button type="button" class="toggle" data-toggle aria-label={`Play the ${name} demo`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5v14l11-7z"></path><path class="pause" d="M7 5h4v14H7zM14 5h4v14h-4z"></path></svg>
+    </button>
+  </div>
+</div>

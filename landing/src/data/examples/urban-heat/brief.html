@@ -1,0 +1,955 @@
+<!doctype html><html class=""><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How cities can reduce urban heat islands</title><style>@layer properties {
+  @supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))) {
+  *, ::before, ::after, ::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-translate-z: 0; --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --tw-skew-x: initial; --tw-skew-y: initial; --tw-space-y-reverse: 0; --tw-divide-y-reverse: 0; --tw-border-style: solid; --tw-leading: initial; --tw-font-weight: initial; --tw-ordinal: initial; --tw-slashed-zero: initial; --tw-numeric-figure: initial; --tw-numeric-spacing: initial; --tw-numeric-fraction: initial; --tw-shadow: 0 0 #0000; --tw-shadow-color: initial; --tw-shadow-alpha: 100%; --tw-inset-shadow: 0 0 #0000; --tw-inset-shadow-color: initial; --tw-inset-shadow-alpha: 100%; --tw-ring-color: initial; --tw-ring-shadow: 0 0 #0000; --tw-inset-ring-color: initial; --tw-inset-ring-shadow: 0 0 #0000; --tw-ring-inset: initial; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-offset-shadow: 0 0 #0000; --tw-blur: initial; --tw-brightness: initial; --tw-contrast: initial; --tw-grayscale: initial; --tw-hue-rotate: initial; --tw-invert: initial; --tw-opacity: initial; --tw-saturate: initial; --tw-sepia: initial; --tw-drop-shadow: initial; --tw-drop-shadow-color: initial; --tw-drop-shadow-alpha: 100%; --tw-drop-shadow-size: initial; --tw-backdrop-blur: initial; --tw-backdrop-brightness: initial; --tw-backdrop-contrast: initial; --tw-backdrop-grayscale: initial; --tw-backdrop-hue-rotate: initial; --tw-backdrop-invert: initial; --tw-backdrop-opacity: initial; --tw-backdrop-saturate: initial; --tw-backdrop-sepia: initial; --tw-duration: initial; --tw-content: ""; }
+}
+}
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2") format("woff2-variations"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-cyrillic-wght-normal-DqGufNeO.woff2") format("woff2-variations"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-greek-ext-wght-normal-DlzME5K_.woff2") format("woff2-variations"); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-greek-wght-normal-CkhJZR-_.woff2") format("woff2-variations"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-vietnamese-wght-normal-CBcvBZtf.woff2") format("woff2-variations"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-latin-ext-wght-normal-DO1Apj_S.woff2") format("woff2-variations"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./inter-latin-wght-normal-Dx4kXJAl.woff2") format("woff2-variations"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-display: swap; font-weight: 400; src: url("./libre-baskerville-latin-ext-400-normal-DehDhP4C.woff2") format("woff2"), url("./libre-baskerville-latin-ext-400-normal-BWURas-n.woff") format("woff"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-display: swap; font-weight: 400; src: url("./libre-baskerville-latin-400-normal-C42RasBZ.woff2") format("woff2"), url("./libre-baskerville-latin-400-normal-BTm3cn9P.woff") format("woff"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Baskerville"; font-style: italic; font-display: swap; font-weight: 400; src: url("./libre-baskerville-latin-ext-400-italic-BgvGgHFw.woff2") format("woff2"), url("./libre-baskerville-latin-ext-400-italic-DZExQWkT.woff") format("woff"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Libre Baskerville"; font-style: italic; font-display: swap; font-weight: 400; src: url("./libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2") format("woff2"), url("./libre-baskerville-latin-400-italic-DvfstiAl.woff") format("woff"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-display: swap; font-weight: 700; src: url("./libre-baskerville-latin-ext-700-normal-URU-TBJY.woff2") format("woff2"), url("./libre-baskerville-latin-ext-700-normal-CL-pJSzx.woff") format("woff"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-display: swap; font-weight: 700; src: url("./libre-baskerville-latin-700-normal-CLGq6Yj4.woff2") format("woff2"), url("./libre-baskerville-latin-700-normal-D1DCMXWx.woff") format("woff"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@layer theme {
+  :root, :host { --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif; --font-serif: "Libre Baskerville", ui-serif, Georgia, serif; --color-black: #000; --spacing: .25rem; --container-md: 28rem; --container-lg: 32rem; --text-xs: .75rem; --text-xs--line-height: calc(1 / .75); --text-sm: .875rem; --text-sm--line-height: calc(1.25 / .875); --text-xl: 1.25rem; --text-xl--line-height: calc(1.75 / 1.25); --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5); --text-3xl: 1.875rem; --text-3xl--line-height: calc(2.25 / 1.875); --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --leading-tight: 1.25; --leading-snug: 1.375; --leading-relaxed: 1.625; --radius-sm: .25rem; --radius-md: .375rem; --radius-lg: .5rem; --radius-xl: .75rem; --radius-2xl: 1rem; --animate-spin: spin 1s linear infinite; --default-transition-duration: .15s; --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1); --default-font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; --default-mono-font-family: ui-monospace, "SF Mono", Menlo, monospace; --color-accent: var(--accent); }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+  ::file-selector-button { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+  html, :host { text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font-family: var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"); font-feature-settings: var(--default-font-feature-settings,normal); font-variation-settings: var(--default-font-variation-settings,normal); -webkit-tap-highlight-color: transparent; }
+  hr { height: 0px; color: inherit; border-top-width: 1px; }
+  abbr:where([title]) { text-decoration: underline dotted; }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  a { color: inherit; text-decoration: inherit; }
+  b, strong { font-weight: bolder; }
+  code, kbd, samp, pre { font-family: var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace); font-feature-settings: var(--default-mono-font-feature-settings,normal); font-variation-settings: var(--default-mono-font-variation-settings,normal); font-size: 1em; }
+  small { font-size: 80%; }
+  sub, sup { vertical-align: baseline; font-size: 75%; line-height: 0; position: relative; }
+  sub { bottom: -0.25em; }
+  sup { top: -0.5em; }
+  table { text-indent: 0px; border-color: inherit; border-collapse: collapse; }
+  progress { vertical-align: baseline; }
+  summary { display: list-item; }
+  ol, ul, menu { list-style: none; }
+  img, svg, video, canvas, audio, iframe, embed, object { vertical-align: middle; display: block; }
+  img, video { max-width: 100%; height: auto; }
+  button, input, select, optgroup, textarea { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: rgba(0, 0, 0, 0); border-radius: 0px; }
+  ::file-selector-button { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: rgba(0, 0, 0, 0); border-radius: 0px; }
+  :where(select:is([multiple], [size])) optgroup { font-weight: bolder; }
+  :where(select:is([multiple], [size])) optgroup option { padding-inline-start: 20px; }
+  ::file-selector-button { margin-inline-end: 4px; }
+  ::placeholder { opacity: 1; }
+  @supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px) {
+  ::placeholder { color: currentcolor; }
+  @supports (color:color-mix(in lab, red, red)) {
+  ::placeholder { color: color-mix(currentcolor, transparent); }
+}
+}
+  textarea { resize: vertical; }
+  ::-webkit-search-decoration { appearance: none; }
+  ::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; }
+  ::-webkit-datetime-edit { display: inline-flex; }
+  ::-webkit-datetime-edit-fields-wrapper { padding: 0px; }
+  ::-webkit-datetime-edit { padding-block: 0px; }
+  ::-webkit-datetime-edit-year-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-month-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-day-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-hour-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-minute-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-second-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-millisecond-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-meridiem-field { padding-block: 0px; }
+  ::-webkit-calendar-picker-indicator { line-height: 1; }
+  button, input:where([type="button"], [type="reset"], [type="submit"]) { appearance: button; }
+  ::file-selector-button { appearance: button; }
+  ::-webkit-inner-spin-button { height: auto; }
+  ::-webkit-outer-spin-button { height: auto; }
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+}
+@layer components;
+@layer utilities {
+  .\@container { container-type: inline-size; }
+  .pointer-events-auto { pointer-events: auto; }
+  .pointer-events-none { pointer-events: none; }
+  .invisible { visibility: hidden; }
+  .visible { visibility: visible; }
+  .sr-only { clip-path: inset(50%); white-space: nowrap; border-width: 0px; width: 1px; height: 1px; margin: -1px; padding: 0px; position: absolute; overflow: hidden; }
+  .absolute { position: absolute; }
+  .fixed { position: fixed; }
+  .relative { position: relative; }
+  .static { position: static; }
+  .sticky { position: sticky; }
+  .inset-0 { inset: 0px; }
+  .inset-auto { inset: auto; }
+  .inset-x-0 { inset-inline: 0px; }
+  .-inset-y-px { inset-block: -1px; }
+  .inset-y-0 { inset-block: 0px; }
+  .top-0 { top: 0px; }
+  .top-1 { top: var(--spacing); }
+  .top-1\/2 { top: 50%; }
+  .top-3 { top: calc(var(--spacing) * 3); }
+  .top-12 { top: calc(var(--spacing) * 12); }
+  .-right-1 { right: calc(var(--spacing) * -1); }
+  .right-0 { right: 0px; }
+  .right-3 { right: calc(var(--spacing) * 3); }
+  .right-4 { right: calc(var(--spacing) * 4); }
+  .right-\[3px\] { right: 3px; }
+  .right-\[anchor\(--paper-drawer_left\,0px\)\] { right: anchor(--paper-drawer left, 0px); }
+  .right-\[var\(--scrollbar-size\)\] { right: var(--scrollbar-size); }
+  .right-full { right: 100%; }
+  .bottom-4 { bottom: calc(var(--spacing) * 4); }
+  .bottom-6 { bottom: calc(var(--spacing) * 6); }
+  .bottom-20 { bottom: calc(var(--spacing) * 20); }
+  .-left-1 { left: calc(var(--spacing) * -1); }
+  .-left-\[5px\] { left: -5px; }
+  .left-0 { left: 0px; }
+  .left-1\/2 { left: 50%; }
+  .left-4 { left: calc(var(--spacing) * 4); }
+  .left-24 { left: calc(var(--spacing) * 24); }
+  .left-\[3px\] { left: 3px; }
+  .z-10 { z-index: 10; }
+  .z-20 { z-index: 20; }
+  .z-30 { z-index: 30; }
+  .z-40 { z-index: 40; }
+  .z-50 { z-index: 50; }
+  .z-\[60\] { z-index: 60; }
+  .order-first { order: -9999; }
+  .col-span-2 { grid-column: span 2 / span 2; }
+  .m-0 { margin: 0px; }
+  .m-2 { margin: calc(var(--spacing) * 2); }
+  .m-auto { margin: auto; }
+  .mx-0\.5 { margin-inline: calc(var(--spacing) * .5); }
+  .mx-1 { margin-inline: var(--spacing); }
+  .mx-auto { margin-inline: auto; }
+  .my-0\.5 { margin-block: calc(var(--spacing) * .5); }
+  .my-2 { margin-block: calc(var(--spacing) * 2); }
+  .my-2\.5 { margin-block: calc(var(--spacing) * 2.5); }
+  .my-6 { margin-block: calc(var(--spacing) * 6); }
+  .my-\[5px\] { margin-block: 5px; }
+  .-mt-2 { margin-top: calc(var(--spacing) * -2); }
+  .mt-0\.5 { margin-top: calc(var(--spacing) * .5); }
+  .mt-1 { margin-top: var(--spacing); }
+  .mt-1\.5 { margin-top: calc(var(--spacing) * 1.5); }
+  .mt-2 { margin-top: calc(var(--spacing) * 2); }
+  .mt-2\.5 { margin-top: calc(var(--spacing) * 2.5); }
+  .mt-3 { margin-top: calc(var(--spacing) * 3); }
+  .mt-3\.5 { margin-top: calc(var(--spacing) * 3.5); }
+  .mt-4 { margin-top: calc(var(--spacing) * 4); }
+  .mt-5 { margin-top: calc(var(--spacing) * 5); }
+  .mt-6 { margin-top: calc(var(--spacing) * 6); }
+  .mt-7 { margin-top: calc(var(--spacing) * 7); }
+  .mt-8 { margin-top: calc(var(--spacing) * 8); }
+  .mt-9 { margin-top: calc(var(--spacing) * 9); }
+  .mt-10 { margin-top: calc(var(--spacing) * 10); }
+  .mr-1 { margin-right: var(--spacing); }
+  .mr-3 { margin-right: calc(var(--spacing) * 3); }
+  .mr-\[5px\] { margin-right: 5px; }
+  .mr-auto { margin-right: auto; }
+  .mb-1 { margin-bottom: var(--spacing); }
+  .mb-1\.5 { margin-bottom: calc(var(--spacing) * 1.5); }
+  .mb-2 { margin-bottom: calc(var(--spacing) * 2); }
+  .mb-3 { margin-bottom: calc(var(--spacing) * 3); }
+  .mb-3\.5 { margin-bottom: calc(var(--spacing) * 3.5); }
+  .mb-5 { margin-bottom: calc(var(--spacing) * 5); }
+  .-ml-2 { margin-left: calc(var(--spacing) * -2); }
+  .ml-2 { margin-left: calc(var(--spacing) * 2); }
+  .ml-3 { margin-left: calc(var(--spacing) * 3); }
+  .ml-\[5px\] { margin-left: 5px; }
+  .ml-auto { margin-left: auto; }
+  .line-clamp-2 { -webkit-line-clamp: 2; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+  .line-clamp-3 { -webkit-line-clamp: 3; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+  .line-clamp-4 { -webkit-line-clamp: 4; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+  .line-clamp-5 { -webkit-line-clamp: 5; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+  .block { display: block; }
+  .contents { display: contents; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+  .inline { display: inline; }
+  .inline-flex { display: inline-flex; }
+  .inline-grid { display: inline-grid; }
+  .size-1\.5 { width: calc(var(--spacing) * 1.5); height: calc(var(--spacing) * 1.5); }
+  .size-2 { width: calc(var(--spacing) * 2); height: calc(var(--spacing) * 2); }
+  .size-2\.5 { width: calc(var(--spacing) * 2.5); height: calc(var(--spacing) * 2.5); }
+  .size-4 { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
+  .size-7 { width: calc(var(--spacing) * 7); height: calc(var(--spacing) * 7); }
+  .size-8 { width: calc(var(--spacing) * 8); height: calc(var(--spacing) * 8); }
+  .size-\[7px\] { width: 7px; height: 7px; }
+  .size-full { width: 100%; height: 100%; }
+  .h-0\.5 { height: calc(var(--spacing) * .5); }
+  .h-1 { height: var(--spacing); }
+  .h-2\.5 { height: calc(var(--spacing) * 2.5); }
+  .h-3 { height: calc(var(--spacing) * 3); }
+  .h-5 { height: calc(var(--spacing) * 5); }
+  .h-8 { height: calc(var(--spacing) * 8); }
+  .h-10 { height: calc(var(--spacing) * 10); }
+  .h-12 { height: calc(var(--spacing) * 12); }
+  .h-\[18px\] { height: 18px; }
+  .h-\[min\(46dvh\,400px\)\] { height: min(46dvh, 400px); }
+  .h-full { height: 100%; }
+  .max-h-24 { max-height: calc(var(--spacing) * 24); }
+  .max-h-\[25dvh\] { max-height: 25dvh; }
+  .max-h-\[50dvh\] { max-height: 50dvh; }
+  .max-h-\[60dvh\] { max-height: 60dvh; }
+  .max-h-\[60vh\] { max-height: 60vh; }
+  .max-h-\[90vh\] { max-height: 90vh; }
+  .max-h-\[140px\] { max-height: 140px; }
+  .max-h-\[calc\(100\%-2rem\)\] { max-height: calc(100% - 2rem); }
+  .max-h-\[calc\(100dvh-1rem\)\] { max-height: calc(100dvh - 1rem); }
+  .max-h-\[calc\(100dvh-5rem\)\] { max-height: calc(100dvh - 5rem); }
+  .max-h-\[calc\(100dvh-6rem\)\] { max-height: calc(100dvh - 6rem); }
+  .max-h-\[calc\(100vh-16px\)\] { max-height: calc(-16px + 100vh); }
+  .min-h-0 { min-height: 0px; }
+  .w-2 { width: calc(var(--spacing) * 2); }
+  .w-2\.5 { width: calc(var(--spacing) * 2.5); }
+  .w-3\.5 { width: calc(var(--spacing) * 3.5); }
+  .w-5 { width: calc(var(--spacing) * 5); }
+  .w-6 { width: calc(var(--spacing) * 6); }
+  .w-8 { width: calc(var(--spacing) * 8); }
+  .w-9 { width: calc(var(--spacing) * 9); }
+  .w-10 { width: calc(var(--spacing) * 10); }
+  .w-24 { width: calc(var(--spacing) * 24); }
+  .w-36 { width: calc(var(--spacing) * 36); }
+  .w-40 { width: calc(var(--spacing) * 40); }
+  .w-52 { width: calc(var(--spacing) * 52); }
+  .w-60 { width: calc(var(--spacing) * 60); }
+  .w-72 { width: calc(var(--spacing) * 72); }
+  .w-80 { width: calc(var(--spacing) * 80); }
+  .w-\[270px\] { width: 270px; }
+  .w-\[360px\] { width: 360px; }
+  .w-\[480px\] { width: 480px; }
+  .w-\[490px\] { width: 490px; }
+  .w-full { width: 100%; }
+  .max-w-56 { max-width: calc(var(--spacing) * 56); }
+  .max-w-\[38\%\] { max-width: 38%; }
+  .max-w-\[50\%\] { max-width: 50%; }
+  .max-w-\[72ch\] { max-width: 72ch; }
+  .max-w-\[85\%\] { max-width: 85%; }
+  .max-w-\[95vw\] { max-width: 95vw; }
+  .max-w-\[520px\] { max-width: 520px; }
+  .max-w-\[760px\] { max-width: 760px; }
+  .max-w-\[800px\] { max-width: 800px; }
+  .max-w-\[880px\] { max-width: 880px; }
+  .max-w-\[1100px\] { max-width: 1100px; }
+  .max-w-\[calc\(100vw-1rem\)\] { max-width: calc(-1rem + 100vw); }
+  .max-w-\[calc\(100vw-4rem\)\] { max-width: calc(-4rem + 100vw); }
+  .max-w-\[calc\(100vw-24px\)\] { max-width: calc(-24px + 100vw); }
+  .max-w-\[var\(--reading-width\)\] { max-width: var(--reading-width); }
+  .max-w-full { max-width: 100%; }
+  .max-w-lg { max-width: var(--container-lg); }
+  .max-w-md { max-width: var(--container-md); }
+  .min-w-0 { min-width: 0px; }
+  .min-w-36 { min-width: calc(var(--spacing) * 36); }
+  .min-w-\[22px\] { min-width: 22px; }
+  .min-w-\[140px\] { min-width: 140px; }
+  .flex-1 { flex: 1 1 0%; }
+  .shrink { flex-shrink: 1; }
+  .shrink-0 { flex-shrink: 0; }
+  .grow { flex-grow: 1; }
+  .basis-full { flex-basis: 100%; }
+  .table-fixed { table-layout: fixed; }
+  .border-separate { border-collapse: separate; }
+  .border-spacing-0 { --tw-border-spacing-x: 0px; --tw-border-spacing-y: 0px; border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y); }
+  .-translate-x-1\/2 { --tw-translate-x: calc(calc(1 / 2 * 100%) * -1); translate: var(--tw-translate-x) var(--tw-translate-y); }
+  .translate-x-4 { --tw-translate-x: calc(var(--spacing) * 4); translate: var(--tw-translate-x) var(--tw-translate-y); }
+  .-translate-y-1\/2 { --tw-translate-y: calc(calc(1 / 2 * 100%) * -1); translate: var(--tw-translate-x) var(--tw-translate-y); }
+  .-translate-y-px { --tw-translate-y: -1px; translate: var(--tw-translate-x) var(--tw-translate-y); }
+  .-rotate-90 { rotate: -90deg; }
+  .rotate-90 { rotate: 90deg; }
+  .rotate-180 { rotate: 180deg; }
+  .transform { transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, ); }
+  .animate-spin { animation: var(--animate-spin); }
+  .cursor-col-resize { cursor: col-resize; }
+  .cursor-default { cursor: default; }
+  .cursor-pointer { cursor: pointer; }
+  .touch-none { touch-action: none; }
+  .resize { resize: both; }
+  .resize-none { resize: none; }
+  .scroll-mt-6 { scroll-margin-top: calc(var(--spacing) * 6); }
+  .scroll-mt-14 { scroll-margin-top: calc(var(--spacing) * 14); }
+  .scroll-pb-\[calc\(var\(--composer-height\)\+1rem\)\] { scroll-padding-bottom: calc(var(--composer-height) + 1rem); }
+  .\[scrollbar-width\:none\] { scrollbar-width: none; }
+  .list-disc { list-style-type: disc; }
+  .list-none { list-style-type: none; }
+  .appearance-none { appearance: none; }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .grid-cols-\[auto_1fr\] { grid-template-columns: auto 1fr; }
+  .grid-cols-\[repeat\(auto-fit\,minmax\(240px\,1fr\)\)\] { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .place-items-center { place-items: center; }
+  .items-center { align-items: center; }
+  .items-end { align-items: flex-end; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .justify-end { justify-content: flex-end; }
+  .gap-0\.5 { gap: calc(var(--spacing) * .5); }
+  .gap-1 { gap: var(--spacing); }
+  .gap-1\.5 { gap: calc(var(--spacing) * 1.5); }
+  .gap-2 { gap: calc(var(--spacing) * 2); }
+  .gap-2\.5 { gap: calc(var(--spacing) * 2.5); }
+  .gap-3 { gap: calc(var(--spacing) * 3); }
+  .gap-4 { gap: calc(var(--spacing) * 4); }
+  :where(.space-y-0\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-1 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse)); margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-1\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-2 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-2\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-3 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-3\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 3.5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 3.5) * calc(1 - var(--tw-space-y-reverse))); }
+  :where(.space-y-4 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse))); }
+  .gap-x-3 { column-gap: calc(var(--spacing) * 3); }
+  .gap-x-4 { column-gap: calc(var(--spacing) * 4); }
+  .gap-y-1 { row-gap: var(--spacing); }
+  .gap-y-2 { row-gap: calc(var(--spacing) * 2); }
+  .gap-y-2\.5 { row-gap: calc(var(--spacing) * 2.5); }
+  :where(.divide-y > :not(:last-child)) { --tw-divide-y-reverse: 0; border-bottom-style: var(--tw-border-style); border-top-style: var(--tw-border-style); border-top-width: calc(1px * var(--tw-divide-y-reverse)); border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); }
+  :where(.divide-line > :not(:last-child)) { border-color: var(--line); }
+  .self-start { align-self: flex-start; }
+  .truncate { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+  .overflow-auto { overflow: auto; }
+  .overflow-hidden { overflow: hidden; }
+  .overflow-x-auto { overflow-x: auto; }
+  .overflow-y-auto { overflow-y: auto; }
+  .overflow-y-hidden { overflow-y: hidden; }
+  .overscroll-contain { overscroll-behavior: contain; }
+  .scroll-smooth { scroll-behavior: smooth; }
+  .rounded { border-radius: 0.25rem; }
+  .rounded-2xl { border-radius: var(--radius-2xl); }
+  .rounded-\[5px\] { border-radius: 5px; }
+  .rounded-\[7px\] { border-radius: 7px; }
+  .rounded-\[9px\] { border-radius: 9px; }
+  .rounded-\[10px\] { border-radius: 10px; }
+  .rounded-\[13px\] { border-radius: 13px; }
+  .rounded-\[14px\] { border-radius: 14px; }
+  .rounded-\[inherit\] { border-radius: inherit; }
+  .rounded-full { border-radius: 2.14748e+09px; }
+  .rounded-lg { border-radius: var(--radius-lg); }
+  .rounded-md { border-radius: var(--radius-md); }
+  .rounded-xl { border-radius: var(--radius-xl); }
+  .rounded-t-sm { border-top-left-radius: var(--radius-sm); border-top-right-radius: var(--radius-sm); }
+  .rounded-br-md { border-bottom-right-radius: var(--radius-md); }
+  .border { border-style: var(--tw-border-style); border-width: 1px; }
+  .border-0 { border-style: var(--tw-border-style); border-width: 0px; }
+  .border-t { border-top-style: var(--tw-border-style); border-top-width: 1px; }
+  .border-r { border-right-style: var(--tw-border-style); border-right-width: 1px; }
+  .border-r-2 { border-right-style: var(--tw-border-style); border-right-width: 2px; }
+  .border-b { border-bottom-style: var(--tw-border-style); border-bottom-width: 1px; }
+  .border-l { border-left-style: var(--tw-border-style); border-left-width: 1px; }
+  .border-l-2 { border-left-style: var(--tw-border-style); border-left-width: 2px; }
+  .border-dashed { --tw-border-style: dashed; border-style: dashed; }
+  .border-accent, .border-accent\/25 { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-accent\/25 { border-color: color-mix(in oklab, var(--accent) 25%, transparent); }
+}
+  .border-accent\/50 { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-accent\/50 { border-color: color-mix(in oklab, var(--accent) 50%, transparent); }
+}
+  .border-accent\/60 { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-accent\/60 { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+}
+  .border-accent\/70 { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-accent\/70 { border-color: color-mix(in oklab, var(--accent) 70%, transparent); }
+}
+  .border-bad\/30 { border-color: var(--bad); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-bad\/30 { border-color: color-mix(in oklab, var(--bad) 30%, transparent); }
+}
+  .border-bad\/40 { border-color: var(--bad); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-bad\/40 { border-color: color-mix(in oklab, var(--bad) 40%, transparent); }
+}
+  .border-faint { border-color: var(--faint); }
+  .border-line, .border-line\/60 { border-color: var(--line); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-line\/60 { border-color: color-mix(in oklab, var(--line) 60%, transparent); }
+}
+  .border-transparent { border-color: rgba(0, 0, 0, 0); }
+  .bg-accent, .bg-accent\/5 { background-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-accent\/5 { background-color: color-mix(in oklab, var(--accent) 5%, transparent); }
+}
+  .bg-accent\/8 { background-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-accent\/8 { background-color: color-mix(in oklab, var(--accent) 8%, transparent); }
+}
+  .bg-accent\/10 { background-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-accent\/10 { background-color: color-mix(in oklab, var(--accent) 10%, transparent); }
+}
+  .bg-accent\/15 { background-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-accent\/15 { background-color: color-mix(in oklab, var(--accent) 15%, transparent); }
+}
+  .bg-bad\/5 { background-color: var(--bad); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-bad\/5 { background-color: color-mix(in oklab, var(--bad) 5%, transparent); }
+}
+  .bg-bad\/10 { background-color: var(--bad); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-bad\/10 { background-color: color-mix(in oklab, var(--bad) 10%, transparent); }
+}
+  .bg-bg { background-color: var(--bg); }
+  .bg-current { background-color: currentcolor; }
+  .bg-faint, .bg-faint\/40 { background-color: var(--faint); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-faint\/40 { background-color: color-mix(in oklab, var(--faint) 40%, transparent); }
+}
+  .bg-faint\/50 { background-color: var(--faint); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-faint\/50 { background-color: color-mix(in oklab, var(--faint) 50%, transparent); }
+}
+  .bg-good\/10 { background-color: var(--good); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-good\/10 { background-color: color-mix(in oklab, var(--good) 10%, transparent); }
+}
+  .bg-good\/15 { background-color: var(--good); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-good\/15 { background-color: color-mix(in oklab, var(--good) 15%, transparent); }
+}
+  .bg-highlight\/60 { background-color: var(--highlight); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-highlight\/60 { background-color: color-mix(in oklab, var(--highlight) 60%, transparent); }
+}
+  .bg-ink, .bg-ink\/15 { background-color: var(--ink); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-ink\/15 { background-color: color-mix(in oklab, var(--ink) 15%, transparent); }
+}
+  .bg-line { background-color: var(--line); }
+  .bg-panel, .bg-panel\/90 { background-color: var(--panel); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-panel\/90 { background-color: color-mix(in oklab, var(--panel) 90%, transparent); }
+}
+  .bg-panel\/95 { background-color: var(--panel); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-panel\/95 { background-color: color-mix(in oklab, var(--panel) 95%, transparent); }
+}
+  .bg-raised, .bg-raised\/40 { background-color: var(--raised); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-raised\/40 { background-color: color-mix(in oklab, var(--raised) 40%, transparent); }
+}
+  .bg-sidebar { background-color: var(--sidebar); }
+  .bg-sidebar-selected { background-color: var(--highlight); }
+  .bg-transparent { background-color: rgba(0, 0, 0, 0); }
+  .p-0 { padding: 0px; }
+  .p-0\.5 { padding: calc(var(--spacing) * .5); }
+  .p-1 { padding: var(--spacing); }
+  .p-1\.5 { padding: calc(var(--spacing) * 1.5); }
+  .p-2 { padding: calc(var(--spacing) * 2); }
+  .p-3 { padding: calc(var(--spacing) * 3); }
+  .p-4 { padding: calc(var(--spacing) * 4); }
+  .p-6 { padding: calc(var(--spacing) * 6); }
+  .p-\[3px\] { padding: 3px; }
+  .p-\[18px\] { padding: 18px; }
+  .px-1 { padding-inline: var(--spacing); }
+  .px-1\.5 { padding-inline: calc(var(--spacing) * 1.5); }
+  .px-2 { padding-inline: calc(var(--spacing) * 2); }
+  .px-2\.5 { padding-inline: calc(var(--spacing) * 2.5); }
+  .px-3 { padding-inline: calc(var(--spacing) * 3); }
+  .px-3\.5 { padding-inline: calc(var(--spacing) * 3.5); }
+  .px-4 { padding-inline: calc(var(--spacing) * 4); }
+  .px-5 { padding-inline: calc(var(--spacing) * 5); }
+  .px-6 { padding-inline: calc(var(--spacing) * 6); }
+  .px-7 { padding-inline: calc(var(--spacing) * 7); }
+  .px-8 { padding-inline: calc(var(--spacing) * 8); }
+  .px-10 { padding-inline: calc(var(--spacing) * 10); }
+  .px-\[18px\] { padding-inline: 18px; }
+  .py-0\.5 { padding-block: calc(var(--spacing) * .5); }
+  .py-1 { padding-block: var(--spacing); }
+  .py-1\.5 { padding-block: calc(var(--spacing) * 1.5); }
+  .py-2 { padding-block: calc(var(--spacing) * 2); }
+  .py-2\.5 { padding-block: calc(var(--spacing) * 2.5); }
+  .py-3 { padding-block: calc(var(--spacing) * 3); }
+  .py-3\.5 { padding-block: calc(var(--spacing) * 3.5); }
+  .py-4 { padding-block: calc(var(--spacing) * 4); }
+  .py-5 { padding-block: calc(var(--spacing) * 5); }
+  .py-6 { padding-block: calc(var(--spacing) * 6); }
+  .py-12 { padding-block: calc(var(--spacing) * 12); }
+  .py-16 { padding-block: calc(var(--spacing) * 16); }
+  .py-\[12vh\] { padding-block: 12vh; }
+  .py-\[18px\] { padding-block: 18px; }
+  .py-px { padding-block: 1px; }
+  .pt-1 { padding-top: var(--spacing); }
+  .pt-2 { padding-top: calc(var(--spacing) * 2); }
+  .pt-3 { padding-top: calc(var(--spacing) * 3); }
+  .pt-4 { padding-top: calc(var(--spacing) * 4); }
+  .pt-7 { padding-top: calc(var(--spacing) * 7); }
+  .pt-8 { padding-top: calc(var(--spacing) * 8); }
+  .pt-\[clamp\(24px\,5vh\,60px\)\] { padding-top: clamp(24px, 5vh, 60px); }
+  .pr-1 { padding-right: var(--spacing); }
+  .pr-1\.5 { padding-right: calc(var(--spacing) * 1.5); }
+  .pr-2 { padding-right: calc(var(--spacing) * 2); }
+  .pr-4 { padding-right: calc(var(--spacing) * 4); }
+  .pr-8 { padding-right: calc(var(--spacing) * 8); }
+  .pr-16 { padding-right: calc(var(--spacing) * 16); }
+  .pb-1\.5 { padding-bottom: calc(var(--spacing) * 1.5); }
+  .pb-2 { padding-bottom: calc(var(--spacing) * 2); }
+  .pb-2\.5 { padding-bottom: calc(var(--spacing) * 2.5); }
+  .pb-4 { padding-bottom: calc(var(--spacing) * 4); }
+  .pb-6 { padding-bottom: calc(var(--spacing) * 6); }
+  .pb-8 { padding-bottom: calc(var(--spacing) * 8); }
+  .pb-12 { padding-bottom: calc(var(--spacing) * 12); }
+  .pb-16 { padding-bottom: calc(var(--spacing) * 16); }
+  .pb-20 { padding-bottom: calc(var(--spacing) * 20); }
+  .pb-24 { padding-bottom: calc(var(--spacing) * 24); }
+  .pb-\[calc\(var\(--composer-height\)\+1rem\)\] { padding-bottom: calc(var(--composer-height) + 1rem); }
+  .pl-2 { padding-left: calc(var(--spacing) * 2); }
+  .pl-2\.5 { padding-left: calc(var(--spacing) * 2.5); }
+  .pl-3 { padding-left: calc(var(--spacing) * 3); }
+  .pl-4 { padding-left: calc(var(--spacing) * 4); }
+  .pl-5 { padding-left: calc(var(--spacing) * 5); }
+  .pl-6 { padding-left: calc(var(--spacing) * 6); }
+  .pl-7 { padding-left: calc(var(--spacing) * 7); }
+  .pl-24 { padding-left: calc(var(--spacing) * 24); }
+  .pl-\[33px\] { padding-left: 33px; }
+  .pl-\[clamp\(1rem\,100\%-var\(--reading-width\)-4rem\,4rem\)\] { padding-left: clamp(1rem, 100% - var(--reading-width) - 4rem, 4rem); }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .align-middle { vertical-align: middle; }
+  .align-top { vertical-align: top; }
+  .font-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .font-sans { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; }
+  .font-serif { font-family: "Libre Baskerville", ui-serif, Georgia, serif; }
+  .label { color: var(--dim); letter-spacing: 0.005em; font-size: 13px; font-weight: 600; line-height: 1.45; }
+  .group-caption { color: var(--faint); font-size: 12.5px; font-weight: 520; line-height: 1.5; }
+  .text-2xl { font-size: var(--text-2xl); line-height: var(--tw-leading,var(--text-2xl--line-height)); }
+  .text-3xl { font-size: var(--text-3xl); line-height: var(--tw-leading,var(--text-3xl--line-height)); }
+  .text-sm { font-size: var(--text-sm); line-height: var(--tw-leading,var(--text-sm--line-height)); }
+  .text-xl { font-size: var(--text-xl); line-height: var(--tw-leading,var(--text-xl--line-height)); }
+  .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading,var(--text-xs--line-height)); }
+  .text-\[10\.5px\] { font-size: 10.5px; }
+  .text-\[10px\] { font-size: 10px; }
+  .text-\[11\.5px\] { font-size: 11.5px; }
+  .text-\[11px\] { font-size: 11px; }
+  .text-\[12\.5px\] { font-size: 12.5px; }
+  .text-\[13\.5px\] { font-size: 13.5px; }
+  .text-\[13px\] { font-size: 13px; }
+  .text-\[14\.5px\] { font-size: 14.5px; }
+  .text-\[14px\] { font-size: 14px; }
+  .text-\[15px\] { font-size: 15px; }
+  .text-\[16px\] { font-size: 16px; }
+  .text-\[18px\] { font-size: 18px; }
+  .text-\[24px\] { font-size: 24px; }
+  .text-\[28px\] { font-size: 28px; }
+  .text-\[30px\] { font-size: 30px; }
+  .text-\[38px\] { font-size: 38px; }
+  .text-\[clamp\(28px\,3vw\,42px\)\] { font-size: clamp(28px, 3vw, 42px); }
+  .leading-4 { --tw-leading: calc(var(--spacing) * 4); line-height: calc(var(--spacing) * 4); }
+  .leading-5 { --tw-leading: calc(var(--spacing) * 5); line-height: calc(var(--spacing) * 5); }
+  .leading-\[1\.2\] { --tw-leading: 1.2; line-height: 1.2; }
+  .leading-\[1\.5\] { --tw-leading: 1.5; line-height: 1.5; }
+  .leading-\[1\.8\] { --tw-leading: 1.8; line-height: 1.8; }
+  .leading-\[1\.75\] { --tw-leading: 1.75; line-height: 1.75; }
+  .leading-\[2\.3\] { --tw-leading: 2.3; line-height: 2.3; }
+  .leading-\[17px\] { --tw-leading: 17px; line-height: 17px; }
+  .leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var(--leading-relaxed); }
+  .leading-snug { --tw-leading: var(--leading-snug); line-height: var(--leading-snug); }
+  .leading-tight { --tw-leading: var(--leading-tight); line-height: var(--leading-tight); }
+  .font-\[450\] { --tw-font-weight: 450; font-weight: 450; }
+  .font-\[540\] { --tw-font-weight: 540; font-weight: 540; }
+  .font-\[550\] { --tw-font-weight: 550; font-weight: 550; }
+  .font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+  .font-normal { --tw-font-weight: var(--font-weight-normal); font-weight: var(--font-weight-normal); }
+  .font-semibold { --tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold); }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .\[overflow-wrap\:anywhere\] { overflow-wrap: anywhere; }
+  .break-words { overflow-wrap: break-word; }
+  .wrap-anywhere { overflow-wrap: anywhere; }
+  .break-all { word-break: break-all; }
+  .hyphens-none { hyphens: none; }
+  .whitespace-nowrap { white-space: nowrap; }
+  .whitespace-pre-line { white-space: pre-line; }
+  .whitespace-pre-wrap { white-space: pre-wrap; }
+  .text-accent { color: var(--accent); }
+  .text-accent-ink { color: var(--accent-ink); }
+  .text-accent\/65 { color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-accent\/65 { color: color-mix(in oklab, var(--accent) 65%, transparent); }
+}
+  .text-bad { color: var(--bad); }
+  .text-bg { color: var(--bg); }
+  .text-dim { color: var(--dim); }
+  .text-faint, .text-faint\/60 { color: var(--faint); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-faint\/60 { color: color-mix(in oklab, var(--faint) 60%, transparent); }
+}
+  .text-good { color: var(--good); }
+  .text-ink, .text-ink\/90 { color: var(--ink); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-ink\/90 { color: color-mix(in oklab, var(--ink) 90%, transparent); }
+}
+  .italic { font-style: italic; }
+  .not-italic { font-style: normal; }
+  .tabular-nums { --tw-numeric-spacing: tabular-nums; font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, ); }
+  .underline { text-decoration-line: underline; }
+  .underline-offset-2 { text-underline-offset: 2px; }
+  .accent-\[var\(--color-accent\)\] { accent-color: var(--color-accent); }
+  .accent-accent { accent-color: var(--accent); }
+  .opacity-0 { opacity: 0; }
+  .opacity-40 { opacity: 0.4; }
+  .shadow-\[0_12px_40px_rgb\(18_21_49\/0\.15\)\,0_2px_6px_rgb\(18_21_49\/0\.1\)\] { --tw-shadow: 0 12px 40px var(--tw-shadow-color,#12153126), 0 2px 6px var(--tw-shadow-color,#1215311a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-lg { --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-md { --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color,#0000001a), 0 2px 4px -2px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-sm { --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-xl { --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color,#0000001a), 0 8px 10px -6px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .ring-4 { --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-ink\/10 { --tw-shadow-color: var(--ink); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .shadow-ink\/10 { --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--ink) 10%, transparent) var(--tw-shadow-alpha), transparent); }
+}
+  .ring-bg { --tw-ring-color: var(--bg); }
+  .blur { --tw-blur: blur(8px); filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, ); }
+  .filter { filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, ); }
+  .backdrop-blur { --tw-backdrop-blur: blur(8px); backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, ); }
+  .backdrop-blur-\[2px\] { --tw-backdrop-blur: blur(2px); backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, ); }
+  .transition { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter, display, content-visibility, overlay, pointer-events; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+  .transition-all { transition-property: all; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+  .transition-colors { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+  .transition-transform { transition-property: transform, translate, scale, rotate; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+  .duration-150 { --tw-duration: .15s; transition-duration: 0.15s; }
+  .outline-none { --tw-outline-style: none; outline-style: none; }
+  .select-text { user-select: text; }
+  .\[anchor-name\:--paper-drawer\] { anchor-name: --paper-drawer; }
+  :is(:where(.group):is([open], :popover-open, :open) .group-open\:rotate-180) { rotate: 180deg; }
+  :is(:where(.group):focus-within .group-focus-within\:opacity-100) { opacity: 1; }
+  @media (hover: hover) {
+  :is(:where(.group):hover .group-hover\:w-4) { width: calc(var(--spacing) * 4); }
+  :is(:where(.group):hover .group-hover\:border-accent\/40) { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  :is(:where(.group):hover .group-hover\:border-accent\/40) { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
+}
+  :is(:where(.group):hover .group-hover\:bg-accent) { background-color: var(--accent); }
+  :is(:where(.group):hover .group-hover\:bg-raised) { background-color: var(--raised); }
+  :is(:where(.group):hover .group-hover\:opacity-100) { opacity: 1; }
+}
+  :is(:where(.group):focus-visible .group-focus-visible\:w-4) { width: calc(var(--spacing) * 4); }
+  :is(:where(.group):focus-visible .group-focus-visible\:border-accent\/60) { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  :is(:where(.group):focus-visible .group-focus-visible\:border-accent\/60) { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+}
+  :is(:where(.group):focus-visible .group-focus-visible\:bg-accent) { background-color: var(--accent); }
+  :is(:where(.peer):checked ~ .peer-checked\:border-accent) { border-color: var(--accent); }
+  :is(:where(.peer):checked ~ .peer-checked\:bg-raised) { background-color: var(--raised); }
+  :is(:where(.peer):checked ~ .peer-checked\:text-ink) { color: var(--ink); }
+  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:ring-2) { --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:ring-accent) { --tw-ring-color: var(--accent); }
+  .placeholder\:text-faint::placeholder { color: var(--faint); }
+  .backdrop\:bg-black\/25::backdrop { background-color: rgba(0, 0, 0, 0.25); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .backdrop\:bg-black\/25::backdrop { background-color: color-mix(in oklab, var(--color-black) 25%, transparent); }
+}
+  .after\:absolute::after { content: var(--tw-content); position: absolute; }
+  .after\:top-0\.5::after { content: var(--tw-content); top: calc(var(--spacing) * .5); }
+  .after\:left-0\.5::after { content: var(--tw-content); left: calc(var(--spacing) * .5); }
+  .after\:size-3\.5::after { content: var(--tw-content); width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); }
+  .after\:rounded-full::after { content: var(--tw-content); border-radius: 2.14748e+09px; }
+  .after\:bg-panel::after { content: var(--tw-content); background-color: var(--panel); }
+  .after\:shadow::after { content: var(--tw-content); --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .after\:transition-all::after { content: var(--tw-content); transition-property: all; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+  .first\:border-t-0:first-child { border-top-style: var(--tw-border-style); border-top-width: 0px; }
+  .focus-within\:border-accent:focus-within, .focus-within\:border-accent\/60:focus-within { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .focus-within\:border-accent\/60:focus-within { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+}
+  .focus-within\:bg-panel:focus-within { background-color: var(--panel); }
+  .focus-within\:bg-raised:focus-within { background-color: var(--raised); }
+  .focus-within\:ring-1:focus-within { --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .focus-within\:ring-accent:focus-within { --tw-ring-color: var(--accent); }
+  @media (hover: hover) {
+  .hover\:border-accent:hover, .hover\:border-accent\/40:hover { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:border-accent\/40:hover { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
+}
+  .hover\:border-accent\/50:hover { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:border-accent\/50:hover { border-color: color-mix(in oklab, var(--accent) 50%, transparent); }
+}
+  .hover\:border-accent\/60:hover { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:border-accent\/60:hover { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+}
+  .hover\:bg-accent:hover { background-color: var(--accent); }
+  .hover\:bg-bad\/10:hover { background-color: var(--bad); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-bad\/10:hover { background-color: color-mix(in oklab, var(--bad) 10%, transparent); }
+}
+  .hover\:bg-panel:hover { background-color: var(--panel); }
+  .hover\:bg-raised:hover, .hover\:bg-raised\/60:hover { background-color: var(--raised); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-raised\/60:hover { background-color: color-mix(in oklab, var(--raised) 60%, transparent); }
+}
+  .hover\:bg-sidebar-selected\/60:hover { background-color: var(--highlight); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-sidebar-selected\/60:hover { background-color: color-mix(in oklab, var(--highlight) 60%, transparent); }
+}
+  .hover\:text-accent:hover { color: var(--accent); }
+  .hover\:text-accent-ink:hover { color: var(--accent-ink); }
+  .hover\:text-bad:hover { color: var(--bad); }
+  .hover\:text-dim:hover { color: var(--dim); }
+  .hover\:text-ink:hover { color: var(--ink); }
+  .hover\:underline:hover { text-decoration-line: underline; }
+  .hover\:opacity-90:hover { opacity: 0.9; }
+  .hover\:brightness-110:hover { --tw-brightness: brightness(110%); filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, ); }
+}
+  .focus\:border-accent:focus, .focus\:border-accent\/60:focus { border-color: var(--accent); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .focus\:border-accent\/60:focus { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+}
+  .focus-visible\:text-bad:focus-visible { color: var(--bad); }
+  .disabled\:invisible:disabled { visibility: hidden; }
+  .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+  .disabled\:bg-raised:disabled { background-color: var(--raised); }
+  .disabled\:text-dim:disabled { color: var(--dim); }
+  .disabled\:text-faint:disabled { color: var(--faint); }
+  .disabled\:opacity-20:disabled { opacity: 0.2; }
+  .disabled\:opacity-40:disabled { opacity: 0.4; }
+  .disabled\:opacity-50:disabled { opacity: 0.5; }
+  .disabled\:opacity-60:disabled { opacity: 0.6; }
+  .aria-checked\:bg-accent[aria-checked="true"] { background-color: var(--accent); }
+  .aria-checked\:bg-sidebar-selected[aria-checked="true"] { background-color: var(--highlight); }
+  .aria-checked\:after\:left-4[aria-checked="true"]::after { content: var(--tw-content); left: calc(var(--spacing) * 4); }
+  .aria-checked\:after\:bg-bg[aria-checked="true"]::after { content: var(--tw-content); background-color: var(--bg); }
+  .aria-expanded\:bg-raised[aria-expanded="true"] { background-color: var(--raised); }
+  .aria-expanded\:text-ink[aria-expanded="true"] { color: var(--ink); }
+  .aria-pressed\:bg-panel[aria-pressed="true"] { background-color: var(--panel); }
+  .aria-pressed\:bg-sidebar-selected[aria-pressed="true"] { background-color: var(--highlight); }
+  .aria-pressed\:font-medium[aria-pressed="true"] { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+  .aria-pressed\:text-ink[aria-pressed="true"] { color: var(--ink); }
+  .aria-pressed\:shadow-sm[aria-pressed="true"] { --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .aria-\[current\=location\]\:bg-raised[aria-current="location"] { background-color: var(--raised); }
+  .aria-\[current\=location\]\:font-medium[aria-current="location"] { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+  .aria-\[current\=location\]\:text-ink[aria-current="location"] { color: var(--ink); }
+  @media not all and (width >= 1180px) {
+  .max-\[1180px\]\:hidden { display: none; }
+}
+  @media not all and (width >= 1100px) {
+  .max-\[1100px\]\:hidden { display: none; }
+}
+  @media (width >= 40rem) {
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+}
+  @container not (width >= 620px) {
+  .\@max-\[620px\]\:basis-full { flex-basis: 100%; }
+}
+  .\[\&_dd\]\:text-dim dd { color: var(--dim); }
+  .\[\&_p\]\:m-0 p { margin: 0px; }
+  .\[\&_strong\]\:font-sans strong { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; }
+  .\[\&_strong\]\:text-\[14\.5px\] strong { font-size: 14.5px; }
+  .\[\&_strong\]\:font-semibold strong { --tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold); }
+  .\[\&\>div\:first-child\]\:p-3 > div:first-child { padding: calc(var(--spacing) * 3); }
+}
+:root { --bg: #f4f0eb; --ink: #121531; --accent: #3b3b5e; --highlight: #d5b0b0; --lift: white; --accent-ink: var(--bg); --panel: var(--bg); }
+@supports (color:color-mix(in lab, red, red)) {
+  :root { --panel: color-mix(in oklab, var(--bg) 55%, var(--lift)); }
+}
+:root { --sidebar: #ebe7e2; --navigation: #dbd7d2; --raised: var(--bg); }
+@supports (color:color-mix(in lab, red, red)) {
+  :root { --raised: color-mix(in oklab, var(--bg) 92%, var(--accent)); }
+}
+:root { --line: var(--bg); }
+@supports (color:color-mix(in lab, red, red)) {
+  :root { --line: color-mix(in oklab, var(--bg) 85%, var(--accent)); }
+}
+:root { --dim: var(--ink); }
+@supports (color:color-mix(in lab, red, red)) {
+  :root { --dim: color-mix(in oklab, var(--ink) 84%, var(--bg)); }
+}
+:root { --faint: var(--ink); }
+@supports (color:color-mix(in lab, red, red)) {
+  :root { --faint: color-mix(in oklab, var(--ink) 70%, var(--bg)); }
+}
+:root { --good: #406d54; --bad: #964240; --k-topic: #1a1d46; --k-paper: #3b3b5e; --k-author: #804242; --k-method: #435489; --k-algorithm: #406d54; --k-dataset: #886530; --k-concept: #6a637e; color-scheme: light; }
+.dark { --bg: #0a0806; --ink: #dfe2f0; --accent: #afb0c8; --highlight: #4f2e2f; --lift: black; --sidebar: #13110f; --navigation: #211f1e; --good: #5e9d7a; --bad: #d56965; --k-topic: #cfd3e9; --k-paper: #afb0c8; --k-author: #ce807e; --k-method: #8c97b8; --k-algorithm: #5e9d7a; --k-dataset: #a37a3b; --k-concept: #88829a; color-scheme: dark; }
+.bg-navigation, .bg-sidebar { --faint: var(--ink); }
+@supports (color:color-mix(in lab, red, red)) {
+  .bg-navigation, .bg-sidebar { --faint: color-mix(in oklab, var(--ink) 76%, var(--bg)); }
+}
+.bg-navigation, .bg-sidebar { --raised: var(--surface); }
+@supports (color:color-mix(in lab, red, red)) {
+  .bg-navigation, .bg-sidebar { --raised: color-mix(in oklab, var(--surface) 90%, var(--accent)); }
+}
+.bg-navigation, .bg-sidebar { --line: var(--surface); }
+@supports (color:color-mix(in lab, red, red)) {
+  .bg-navigation, .bg-sidebar { --line: color-mix(in oklab, var(--surface) 82%, var(--accent)); }
+}
+.bg-navigation, .bg-sidebar { --surface: var(--sidebar); }
+.bg-navigation { --surface: var(--navigation); }
+html, body, #root { height: 100%; }
+html, body { background-color: var(--bg); }
+body { color: var(--ink); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; user-select: none; margin: 0px; transition: background-color 0.15s; }
+::selection { background: var(--highlight); }
+@supports (color:color-mix(in lab, red, red)) {
+  ::selection { background: color-mix(in oklab, var(--highlight) 70%, transparent); }
+}
+input, textarea, .selectable, article { user-select: text; }
+:root { --scrollbar-size: 10px; }
+::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+::-webkit-scrollbar-thumb { background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; background-clip: padding-box; border: 3px solid rgba(0, 0, 0, 0); border-radius: 10px; }
+.centered-scroll { scrollbar-gutter: stable both-edges; }
+:root { --reading-width: 704px; }
+.reading-column { width: calc(100% - 5rem); max-width: var(--reading-width); margin-inline: auto; }
+.brief-reader article.reading-column { --rail-space: 24px; width: calc(100% - var(--rail-space) - 24px); max-width: calc(var(--reading-width) + 32px); margin-right: max(calc(50% - var(--reading-width) / 2 - 16px), var(--rail-space)); padding-inline: 16px; }
+.brief-contents:has([aria-expanded="true"]) + div > article.reading-column { --rail-space: var(--contents-space,234px); }
+.prose-brief p { margin: 0px 0px 1em; }
+.prose-brief > :last-child { margin-bottom: 0px; }
+.prose-brief ul { margin: 0px 0px 1em; padding-left: 1.25rem; list-style: outside; }
+.prose-brief ol { margin: 0px 0px 1em; padding-left: 1.25rem; list-style: decimal; }
+.prose-brief li { margin: 0.3em 0px; }
+.prose-brief li::marker { color: var(--faint); }
+.prose-brief strong { color: var(--ink); font-weight: 550; }
+.prose-brief em { font-family: var(--font-serif); font-style: italic; }
+@keyframes shimmer { 
+  0% { background-position: -200% 0px; }
+  100% { background-position: 200% 0px; }
+}
+.shimmer { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+@supports (color:color-mix(in lab, red, red)) {
+  .shimmer { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 35%, transparent), transparent); }
+}
+.shimmer { background-size: 200% 100%; animation: 1.6s linear 0s infinite normal none running shimmer; }
+.chat-caret > :last-child::after { content: ""; vertical-align: text-bottom; opacity: 0.5; background: currentcolor; width: 0.45em; height: 1em; margin-left: 2px; animation: 1s step-end 0s infinite normal none running chat-caret; display: inline-block; }
+@keyframes chat-caret { 
+  50% { opacity: 0; }
+}
+.atlas-caption { color: var(--faint); letter-spacing: 0px; font-size: 12.5px; font-weight: 500; }
+.atlas-graph canvas, .fade-scroll-top { mask-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.16) 4px, rgba(0, 0, 0, 0.84) 12px, rgb(0, 0, 0) 16px); }
+.fade-scroll-top { scroll-padding-top: 16px; animation-range: 0px 16px; mask-position: 0px -16px; mask-size: 100% calc(100% + 16px); mask-repeat: no-repeat; }
+@keyframes reveal-top-fade { 
+  0% { mask-position: 0px -16px; }
+  100% { mask-position: 0px 0px; }
+}
+.matrix-scroll thead::after { content: ""; pointer-events: none; background: linear-gradient(var(--bg), transparent); opacity: 0; height: 16px; animation-range: 0px 16px; position: absolute; inset: 100% 0px auto; }
+@keyframes reveal-row-fade { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.setup-steps > li { padding-left: 2rem; position: relative; }
+.setup-steps > li::before { content: counter(list-item); background: var(--raised); border-radius: 50%; place-items: center; width: 1.25rem; height: 1.25rem; font-size: 0.75rem; font-weight: 500; display: grid; position: absolute; left: 0px; }
+[data-active-view="atlas"]:has([data-panel="atlas-inspector"]) > [data-panel="atlas-chat"] > [role="separator"]::before { content: ""; position: absolute; inset: 0px 0px 0px -5px; }
+[data-active-view="atlas"]:has([data-panel="atlas-inspector"]) [data-panel="atlas-inspector"]::after { content: ""; pointer-events: none; width: calc(var(--spacing) * 8); border-radius: inherit; border-right-style: var(--tw-border-style); transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); inset-block: -1px; border-color: rgba(0, 0, 0, 0); border-right-width: 2px; position: absolute; right: -1px; }
+[data-active-view="atlas"]:has([data-panel="atlas-inspector"]):has(> [data-panel="atlas-chat"] > [role="separator"]:hover) [data-panel="atlas-inspector"]::after { border-color: var(--accent); }
+@supports (color:color-mix(in lab, red, red)) {
+  [data-active-view="atlas"]:has([data-panel="atlas-inspector"]):has(> [data-panel="atlas-chat"] > [role="separator"]:hover) [data-panel="atlas-inspector"]::after { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
+}
+[data-active-view="atlas"]:has([data-panel="atlas-inspector"]):has(> [data-panel="atlas-chat"] > [role="separator"]:focus-visible) [data-panel="atlas-inspector"]::after { border-color: var(--accent); }
+@supports (color:color-mix(in lab, red, red)) {
+  [data-active-view="atlas"]:has([data-panel="atlas-inspector"]):has(> [data-panel="atlas-chat"] > [role="separator"]:focus-visible) [data-panel="atlas-inspector"]::after { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+}
+[data-active-view="atlas"]:has([data-panel="atlas-inspector"]):has(> [data-panel="atlas-chat"] > [role="separator"][data-dragging]) [data-panel="atlas-inspector"]::after { border-color: var(--accent); }
+@supports (color:color-mix(in lab, red, red)) {
+  [data-active-view="atlas"]:has([data-panel="atlas-inspector"]):has(> [data-panel="atlas-chat"] > [role="separator"][data-dragging]) [data-panel="atlas-inspector"]::after { border-color: color-mix(in oklab, var(--accent) 70%, transparent); }
+}
+.chat-popup { max-height: calc(2.5rem + min(46dvh, 400px)); }
+.chat-popup[inert] { opacity: 0; max-height: 0px; }
+.contents-popup[inert] { opacity: 0; translate: 10px; }
+.brief-contents:has(.contents-popup[inert]) { pointer-events: none; }
+.brief-contents > button { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .brief-reader:has(.contents-popup) article.reading-column { transition: width 0.18s ease-out, margin-right 0.18s ease-out; }
+  .brief-reader:has([data-dragging]) article.reading-column { transition: none; }
+  .chat-dock { transition: border-radius 0.2s ease-out; }
+  .chat-popup { transition: max-height 0.26s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.18s ease-out; }
+  .contents-popup { transition: translate 0.2s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.16s ease-out; }
+  .chat-popup[inert], .contents-popup[inert] { transition-duration: 0.18s, 0.13s; }
+  @starting-style {
+  .chat-popup { opacity: 0; max-height: 0px; }
+  .contents-popup { opacity: 0; translate: 10px; }
+}
+}
+@property --tw-border-spacing-x { syntax: "<length>"; inherits: false; initial-value: 0; }
+@property --tw-border-spacing-y { syntax: "<length>"; inherits: false; initial-value: 0; }
+@property --tw-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-translate-z { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-rotate-x { syntax: "*"; inherits: false; }
+@property --tw-rotate-y { syntax: "*"; inherits: false; }
+@property --tw-rotate-z { syntax: "*"; inherits: false; }
+@property --tw-skew-x { syntax: "*"; inherits: false; }
+@property --tw-skew-y { syntax: "*"; inherits: false; }
+@property --tw-space-y-reverse { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-divide-y-reverse { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-border-style { syntax: "*"; inherits: false; initial-value: solid; }
+@property --tw-leading { syntax: "*"; inherits: false; }
+@property --tw-font-weight { syntax: "*"; inherits: false; }
+@property --tw-ordinal { syntax: "*"; inherits: false; }
+@property --tw-slashed-zero { syntax: "*"; inherits: false; }
+@property --tw-numeric-figure { syntax: "*"; inherits: false; }
+@property --tw-numeric-spacing { syntax: "*"; inherits: false; }
+@property --tw-numeric-fraction { syntax: "*"; inherits: false; }
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-inset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-inset-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-inset-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-ring-color { syntax: "*"; inherits: false; }
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-inset-ring-color { syntax: "*"; inherits: false; }
+@property --tw-inset-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-ring-inset { syntax: "*"; inherits: false; }
+@property --tw-ring-offset-width { syntax: "<length>"; inherits: false; initial-value: 0; }
+@property --tw-ring-offset-color { syntax: "*"; inherits: false; initial-value: #fff; }
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-blur { syntax: "*"; inherits: false; }
+@property --tw-brightness { syntax: "*"; inherits: false; }
+@property --tw-contrast { syntax: "*"; inherits: false; }
+@property --tw-grayscale { syntax: "*"; inherits: false; }
+@property --tw-hue-rotate { syntax: "*"; inherits: false; }
+@property --tw-invert { syntax: "*"; inherits: false; }
+@property --tw-opacity { syntax: "*"; inherits: false; }
+@property --tw-saturate { syntax: "*"; inherits: false; }
+@property --tw-sepia { syntax: "*"; inherits: false; }
+@property --tw-drop-shadow { syntax: "*"; inherits: false; }
+@property --tw-drop-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-drop-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-drop-shadow-size { syntax: "*"; inherits: false; }
+@property --tw-backdrop-blur { syntax: "*"; inherits: false; }
+@property --tw-backdrop-brightness { syntax: "*"; inherits: false; }
+@property --tw-backdrop-contrast { syntax: "*"; inherits: false; }
+@property --tw-backdrop-grayscale { syntax: "*"; inherits: false; }
+@property --tw-backdrop-hue-rotate { syntax: "*"; inherits: false; }
+@property --tw-backdrop-invert { syntax: "*"; inherits: false; }
+@property --tw-backdrop-opacity { syntax: "*"; inherits: false; }
+@property --tw-backdrop-saturate { syntax: "*"; inherits: false; }
+@property --tw-backdrop-sepia { syntax: "*"; inherits: false; }
+@property --tw-duration { syntax: "*"; inherits: false; }
+@property --tw-content { syntax: "*"; inherits: false; initial-value: ""; }
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+.float-tooltip-kap { position: absolute; width: max-content; max-width: max(50%, 150px); padding: 3px 5px; border-radius: 3px; font: 12px sans-serif; color: rgb(238, 238, 238); background: rgba(0, 0, 0, 0.6); pointer-events: none; }
+.force-graph-container canvas { display: block; user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.force-graph-container .clickable { cursor: pointer; }
+.force-graph-container .grabbable { cursor: -webkit-grab; }
+.force-graph-container .grabbable:active { cursor: -webkit-grabbing; } body{user-select:text} .no-export{display:none!important}
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0806; --ink: #dfe2f0; --accent: #afb0c8; --highlight: #4f2e2f; --lift: black; --sidebar: #13110f; --navigation: #211f1e; --good: #5e9d7a; --bad: #d56965; --k-topic: #cfd3e9; --k-paper: #afb0c8; --k-author: #ce807e; --k-method: #8c97b8; --k-algorithm: #5e9d7a; --k-dataset: #a37a3b; --k-concept: #88829a; color-scheme: dark; } }</style></head><body><main style="max-width:760px;margin:0 auto;padding:48px 20px"><article class="reading-column pt-8 pb-24"><div class="text-[13px] font-medium text-accent">Literature brief</div><h1 class="mt-2 font-serif text-[38px] leading-[1.2] text-balance">How cities can reduce urban heat islands</h1><p class="mt-3 font-serif text-[18px] leading-relaxed text-dim italic">Trees, reflective roofs, green spaces and climate-sensitive urban design can cool cities, but their effectiveness depends on where they are deployed, local weather and which temperatures cities aim to reduce. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">11</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">13</button></p><div class="mt-4 text-xs text-faint">Synthesised from 24 papers, 2008–2026 · searched “How can cities reduce urban heat islands?”, “urban heat island mitigation systematic review”, “urban greening tree canopy cooling”, “cool roofs reflective pavements urban heat”, “urban morphology ventilation heat mitigation”, “urban heat mitigation strategies comparative effectiveness”</div><section id="takeaways" class="mt-7 scroll-mt-14 rounded-2xl border border-line bg-panel px-6 py-5"><h2 class="label">Key takeaways</h2><ul class="mt-3 space-y-2.5"><li class="flex gap-3 text-[16px] leading-relaxed"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><div class="prose-brief text-pretty [&amp;_p]:m-0"><p>Urban greenery offers substantial cooling. A model covering 601 European cities estimated an average benefit of 1.07°C, while studies of individual green spaces report considerably larger local effects.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">24</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button></p></div></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><div class="prose-brief text-pretty [&amp;_p]:m-0"><p>Reflective roofs appear to be among the most cost-effective interventions. Their cooling benefits increase with coverage and are generally greater for surface temperatures than for near-surface air temperatures.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button></p></div></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><div class="prose-brief text-pretty [&amp;_p]:m-0"><p>Planting trees where canopy cover is sparse can improve cooling efficiency and help address inequalities in heat exposure.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">17</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">20</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">15</button></p></div></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><div class="prose-brief text-pretty [&amp;_p]:m-0"><p>Combining reflective roofs, walls and pavements reduced simulated air temperatures by up to 1°C in suburban Phoenix, outperforming pavement treatments alone.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">7</button></p></div></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><div class="prose-brief text-pretty [&amp;_p]:m-0"><p>Urban layout matters. Building density, city size and the arrangement of streets and buildings influence heat accumulation and ventilation.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">1</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">9</button></p></div></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><div class="prose-brief text-pretty [&amp;_p]:m-0"><p>Cities should evaluate daytime and nighttime conditions separately. Water bodies can provide substantial daytime cooling while increasing nighttime temperatures during oppressive conditions.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></p></div></li></ul></section><div class="no-export mt-10 flex items-center gap-4 rounded-2xl border border-line bg-panel px-5 py-[18px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell-ring shrink-0 text-accent" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M22 8c0-2.3-.8-4.3-2-6"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path><path d="M4 2C2.8 3.7 2 5.7 2 8"></path></svg><div class="min-w-0 flex-1"><div class="font-[550]">Keep this Brief current</div><div class="text-sm text-dim">Get new papers or a short summary of what changed every week or month.</div></div><button class="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-3.5 py-1.5 text-[13px] text-accent-ink hover:brightness-110 disabled:opacity-50">Set up updates</button></div><section id="section-0" class="mt-9 scroll-mt-14"><h2 class="font-serif text-[24px]">1. Why cities become hotter</h2><div class="prose-brief mt-4 text-[16px] leading-[1.75] text-ink/90"><p>An <strong>urban heat island (UHI)</strong> is the tendency for developed urban areas to become warmer than their surrounding less-developed areas. Construction materials absorb and store solar energy, while replacing permeable ground with paved surfaces changes how energy moves through the local environment. Limited vegetation compounds these effects.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">18</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">23</button></p>
+<p>The physical arrangement of a city also influences warming. Simulations of cities under identical weather conditions found that heat island intensity depends on city size, building density and the extent to which nearby developed areas warm one another.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">1</button></p>
+<p>Heat waves can amplify these effects unevenly. Atmospheric simulations of northeastern US cities found stronger amplification in New York City, Washington, D.C., and Baltimore than in smaller cities, although Philadelphia departed from that pattern. Local atmospheric conditions therefore matter alongside city size.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">21</button></p>
+<p>An important distinction is <strong>what researchers measure</strong>. Surface temperature describes how hot materials such as roofs and roads become. Near-surface air temperature describes the air close to the ground. Human thermal comfort is another outcome. An intervention can produce substantially different results across these measures.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">2</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button></p></div></section><section id="section-1" class="mt-9 scroll-mt-14"><h2 class="font-serif text-[24px]">2. Trees, parks and water provide different kinds of cooling</h2><div class="prose-brief mt-4 text-[16px] leading-[1.75] text-ink/90"><p>Trees cool their surroundings through shade and <strong>evapotranspiration</strong>, the process through which water evaporates from surfaces and is released by plants. The benefits depend on canopy characteristics, nearby vegetation and environmental conditions. A meta-analysis identified tree-dominated green spaces as particularly effective for relieving heat stress.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">4</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></p>
+<p>A 2024 systematic review screened 27,486 papers and included 202, covering 51 types of green, blue and built infrastructure. It reported substantial air cooling from botanical gardens (5.0 ± 3.5°C), wetlands (4.9 ± 3.2°C), green walls (4.1 ± 4.2°C), street trees (3.8 ± 3.1°C) and vegetated balconies (3.8 ± 2.7°C). The wide variation makes these figures unsuitable as guaranteed local outcomes.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button></p>
+<p><strong>Location and scale matter.</strong> Green roofs and vegetated walls offer localized cooling in densely developed areas, while urban forests and connected green corridors can benefit larger areas. Tree planting also tends to deliver greater cooling efficiency where existing canopy cover is low, although climate influences that relationship.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">5</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">17</button></p>
+<p>Water requires particular care. Lakes and other water bodies can provide considerable daytime cooling, yet they may increase nighttime temperatures during oppressive weather. The size, distribution and geometry of green spaces also influence how far cooling extends beyond their boundaries.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></p></div></section><section id="section-2" class="mt-9 scroll-mt-14"><h2 class="font-serif text-[24px]">3. Reflective materials and green roofs</h2><div class="prose-brief mt-4 text-[16px] leading-[1.75] text-ink/90"><p>Cool roofs and pavements increase <strong>albedo</strong>, the fraction of incoming sunlight a surface reflects. Higher reflectance reduces solar heat absorption and surface temperatures. Cool roofs can also reduce cooling-energy demand in air-conditioned buildings and improve comfort in buildings without air conditioning.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">19</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button></p>
+<p>A 2015 review comparing the effectiveness and costs of surface modifications and vegetation concluded that cool roofs were likely the most cost-effective option among those examined. The supplied evidence does not establish a universal cost ranking across cities.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button></p>
+<p>Researchers modeled a four-day Baltimore–Washington heat wave in June 2008 using the Weather Research and Forecasting model coupled with the Princeton Urban Canopy Model (WRF-PUCM). Cooling increased approximately linearly with roof coverage. Green roofs with abundant soil moisture performed comparably to reflective roofs with an albedo of 0.7, meaning they reflected 70% of incoming sunlight. Irrigation improved green roof performance under dry conditions.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button></p>
+<p>In suburban Phoenix, a separate simulation found that reflective concrete reduced air temperatures by 0.2–0.4°C, reflective roofs and walls by 0.4–0.7°C, and reflective coatings across all artificial surfaces by 0.8–1.0°C. These results came from one community under specific hot, low-wind conditions.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">7</button></p></div></section><section id="section-3" class="mt-9 scroll-mt-14"><h2 class="font-serif text-[24px]">4. Designing streets and neighborhoods for ventilation</h2><div class="prose-brief mt-4 text-[16px] leading-[1.75] text-ink/90"><p>Urban form influences both heat accumulation and airflow. An analysis of the 5,000 largest European cities found that city size had the strongest association with surface heat island intensity, followed by compactness and elongation. Smaller, more dispersed and elongated cities tended to have weaker surface heat islands.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">9</button></p>
+<p>At street level, researchers used <strong>computational fluid dynamics</strong>, a method for simulating airflow, to examine the Tuscolano-Don Bosco district of Rome. Increasing building density reduced simulated pedestrian-level mean wind speed by up to 62%. Façade area density was strongly associated with normalized wind speed, with a regression R² of 0.82. The study measured ventilation outcomes and did not quantify the resulting temperature reduction.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button></p>
+<p>Planners can also map potential airflow routes. Researchers in Wuhan used a least cumulative ventilation cost method to identify corridors where urban structures impose less resistance to airflow. The method distinguished three levels of ventilation corridor and assessed their quality under different conditions.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">22</button></p>
+<p>The evidence does not establish one ideal urban layout. The European analysis acknowledges economic benefits from concentrating development, while a broader review recommends compact mid-rise buildings alongside parks, reflective materials and passive cooling. Cities can use local weather data and development simulations to evaluate these competing considerations.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">9</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">13</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">8</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">1</button></p></div></section><section id="section-4" class="mt-9 scroll-mt-14"><h2 class="font-serif text-[24px]">5. How much cooling can cities realistically expect?</h2><div class="prose-brief mt-4 text-[16px] leading-[1.75] text-ink/90"><p>The strongest citywide estimate in the supplied European evidence comes from a model comparing existing vegetation with a hypothetical scenario containing no vegetation across 601 cities. It estimated average cooling of <strong>1.07°C</strong>, with a maximum of 2.9°C. The model indicated that at least 16% tree cover was needed for 1°C of cooling within the studied setting.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">24</button></p>
+<p>That estimate addresses a different question from studies reporting several degrees of cooling around individual gardens, wetlands or trees. A 2020 review found that most green infrastructure studies examined relatively small areas, limiting citywide conclusions. A separate comparative review reported ambient air temperature reductions of 1.4–3.74 K, equivalent to temperature differences of 1.4–3.74°C, across interventions and settings.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">2</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">11</button></p>
+<p>Field evidence provides an important check on simulations. Phoenix's 2020 reflective pavement pilot covered 58 km of residential streets. Researchers compared treated and untreated conditions in three neighborhoods and monitored reflectivity in eight neighborhoods over seven months. They identified urban location, background climate and the target heat exposure measure as central implementation considerations. The supplied abstract gives no numerical temperature changes.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button></p>
+<p>These studies support setting separate targets for surface temperature, outdoor air temperature and human comfort. Reported cooling values from different studies should not be added together to predict the benefit of a combined intervention, given their different scales, conditions and measurements.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">2</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">7</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button></p></div></section><section id="section-5" class="mt-9 scroll-mt-14"><h2 class="font-serif text-[24px]">6. Turning the evidence into a municipal strategy</h2><div class="prose-brief mt-4 text-[16px] leading-[1.75] text-ink/90"><p><strong>Prioritize neighborhoods with high exposure and limited shade.</strong> A study combining census and high-resolution land-cover data found a strong positive relationship between household income and tree canopy in all seven US cities examined. A 2026 systematic review of 33 studies reported that disadvantaged populations experienced 3–4°C greater heat exposure and 26–45% higher heat-related mortality risk than affluent communities.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">20</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">15</button></p>
+<p><strong>Match interventions to local opportunities.</strong> Cities can consider reflective materials during roof replacement and resurfacing, plant trees where existing canopy is sparse, and use green roofs or walls where space is constrained. Larger parks, forests and green corridors can support cooling across broader areas.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">19</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">17</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">5</button></p>
+<p><strong>Evaluate proposed development before construction.</strong> Local weather data, urban climate models and ventilation analysis can help planners compare building layouts and mitigation packages. ENVI-met was widely used in the green infrastructure simulation literature reviewed in 2020, while WRF-PUCM has been used to evaluate metropolitan roof scenarios.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">8</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">2</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">22</button></p>
+<p><strong>Monitor performance and involve residents.</strong> The literature supports combining interventions across buildings, neighborhoods and cities while accounting for local vulnerabilities and community participation. Monitoring should also consider changing climate conditions, because projections under the RCP8.5 climate scenario suggest that existing green and blue infrastructure may become less effective during 2070–2100.&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">13</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button>&nbsp;<button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button></p></div></section><section id="compare" class="mt-10 scroll-mt-14"><h2 class="font-serif text-[24px]">Approaches compared</h2><div class="mt-4 overflow-hidden rounded-xl border border-line"><table class="w-full text-left text-[13.5px]"><thead class="bg-raised text-[12.5px] font-medium text-faint"><tr><th class="px-4 py-2.5 font-medium">Approach</th><th class="px-4 py-2.5 font-medium">Best for</th><th class="px-4 py-2.5 font-medium">Trade-offs</th></tr></thead><tbody class="divide-y divide-line"><tr class="align-top"><td class="px-4 py-3 font-semibold">Street trees and urban canopy<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">4</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">17</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">20</button></div></td><td class="px-4 py-3 text-dim">Shading streets and improving cooling in neighborhoods with sparse existing canopy. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">4</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">17</button></td><td class="px-4 py-3 text-dim">Cooling depends on climate, canopy characteristics and surrounding vegetation. Existing canopy is unevenly distributed by income in the seven US cities studied. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">4</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">17</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">20</button></td></tr><tr class="align-top"><td class="px-4 py-3 font-semibold">Parks, urban forests and green corridors<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">5</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">24</button></div></td><td class="px-4 py-3 text-dim">Providing heat stress relief and extending vegetation-related cooling across larger areas. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">5</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></td><td class="px-4 py-3 text-dim">Cooling depends on spatial distribution, size and geometry. Some isolated large parks provide minimal cooling beyond their immediate surroundings. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></td></tr><tr class="align-top"><td class="px-4 py-3 font-semibold">Reflective or cool roofs<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">19</button></div></td><td class="px-4 py-3 text-dim">Reducing solar heat gain, roof temperatures and building cooling demand with a potentially favorable cost-effectiveness profile. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">19</button></td><td class="px-4 py-3 text-dim">Performance depends on reflectivity and coverage. Reductions in near-surface air temperature can be smaller than reductions in surface temperature. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button></td></tr><tr class="align-top"><td class="px-4 py-3 font-semibold">Green roofs and vegetated walls<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">5</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button></div></td><td class="px-4 py-3 text-dim">Providing localized cooling in densely built areas with limited ground-level space for vegetation. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">5</button></td><td class="px-4 py-3 text-dim">Green roof cooling depends on soil moisture and may benefit from irrigation. Reported green wall cooling varies substantially across studies. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button></td></tr><tr class="align-top"><td class="px-4 py-3 font-semibold">Reflective and permeable pavements<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">7</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">23</button></div></td><td class="px-4 py-3 text-dim">Addressing heat associated with paved surfaces, particularly where other interventions face constraints. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">23</button></td><td class="px-4 py-3 text-dim">Reflective pavement alone produced modest air cooling in the Phoenix simulation. The supplied review provides no quantitative comparison with permeable pavement. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">7</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">23</button></td></tr><tr class="align-top"><td class="px-4 py-3 font-semibold">Wetlands and other water bodies<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></div></td><td class="px-4 py-3 text-dim">Providing substantial daytime cooling in suitable locations. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button></td><td class="px-4 py-3 text-dim">Water bodies can increase nighttime temperatures during oppressive conditions, and reported cooling varies widely. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button></td></tr><tr class="align-top"><td class="px-4 py-3 font-semibold">Climate-sensitive urban geometry and ventilation corridors<div class="mt-1"><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">1</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">9</button><button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">22</button></div></td><td class="px-4 py-3 text-dim">Evaluating development layouts and identifying areas vulnerable to poor airflow during early planning. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">1</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">22</button></td><td class="px-4 py-3 text-dim">Ventilation improvements do not establish a specific temperature reduction. Urban cooling objectives must also account for the economic benefits of concentrated development. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">9</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">22</button></td></tr></tbody></table></div></section><section id="timeline" class="mt-10 scroll-mt-14"><h2 class="font-serif text-[24px]">Timeline</h2><ol class="relative mt-5 ml-3 border-l border-line"><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2008</div><div class="mt-0.5 text-[15px] leading-snug">Gartland synthesized practical approaches involving reflective roofs, pavements, landscaping, green roofs and local policy. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">18</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2009</div><div class="mt-0.5 text-[15px] leading-snug">Akbari and colleagues proposed an international campaign promoting reflective roofs and pavements in temperate and tropical regions. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">19</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2014</div><div class="mt-0.5 text-[15px] leading-snug">Baltimore–Washington simulations demonstrated how roof coverage, reflectivity and soil moisture influence urban cooling. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2015</div><div class="mt-0.5 text-[15px] leading-snug">A comparative review identified cool roofs as likely the most cost-effective strategy examined, while a seven-city study documented income inequalities in tree cover. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">20</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2017</div><div class="mt-0.5 text-[15px] leading-snug">Research clarified the influence of city size and geometry, the cooling mechanisms of green spaces and the nighttime warming risk of water bodies. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">9</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">14</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2019</div><div class="mt-0.5 text-[15px] leading-snug">Suburban Phoenix simulations quantified the additional cooling available from combining reflective pavements, roofs and walls. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">7</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2021</div><div class="mt-0.5 text-[15px] leading-snug">Modeling across 601 European cities estimated average vegetation-related cooling of 1.07°C, while a Rome study quantified how building density affects pedestrian airflow. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">24</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2023</div><div class="mt-0.5 text-[15px] leading-snug">Phoenix's reflective pavement field evaluation produced implementation guidance based on climate, location and exposure measures. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2024</div><div class="mt-0.5 text-[15px] leading-snug">A systematic review compared 51 infrastructure types and examined how future climate conditions could affect cooling performance. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button> </div></li><li class="relative pb-6 pl-6"><span class="absolute top-1 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"></span><div class="font-mono text-xs text-accent">2026</div><div class="mt-0.5 text-[15px] leading-snug">A systematic review of 33 studies connected mitigation effectiveness with neighborhood inequalities, heat exposure and mortality risk. <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">15</button> </div></li></ol></section><section id="open" class="mt-10 scroll-mt-14"><h2 class="font-serif text-[24px]">Open problems</h2><ol class="mt-4 space-y-3"><li class="flex gap-3 text-[16px] leading-relaxed"><span class="font-sans text-sm font-semibold text-faint">01</span><span>How much of the cooling measured around individual trees, gardens and parks translates into sustained citywide reductions in near-surface air temperature? <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">2</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">24</button></span></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="font-sans text-sm font-semibold text-faint">02</span><span>Which combinations of vegetation, reflective materials and urban geometry produce the greatest benefits under different local climates and heat-wave conditions? <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">11</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">13</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">21</button></span></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="font-sans text-sm font-semibold text-faint">03</span><span>How can cities maintain green infrastructure cooling as future climate conditions change and soil moisture becomes a limiting factor? <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">10</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">12</button></span></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="font-sans text-sm font-semibold text-faint">04</span><span>How should cities compare interventions using consistent measures of surface temperature, air temperature, human comfort and heat-related health outcomes? <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">6</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">15</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">16</button></span></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="font-sans text-sm font-semibold text-faint">05</span><span>Which policies most effectively direct cooling investments toward disadvantaged communities and reduce inequalities in heat-related mortality? <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">13</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">15</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">20</button></span></li><li class="flex gap-3 text-[16px] leading-relaxed"><span class="font-sans text-sm font-semibold text-faint">06</span><span>How reliably do simulated ventilation improvements and urban development scenarios predict temperature changes in real neighborhoods? <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">1</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">3</button> <button class="relative mx-0.5 inline-flex -translate-y-px items-center rounded bg-accent/15 px-1 font-sans text-[11.5px] leading-[17px] font-semibold not-italic text-accent align-middle hover:bg-accent hover:text-accent-ink">22</button></span></li></ol></section><section id="reading" class="mt-10 scroll-mt-14"><h2 class="font-serif text-[24px]">Reading path</h2><p class="mt-1 text-sm text-dim">If you read only a handful of papers, read these, in this order.</p><div class="mt-4 space-y-2"><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">1</span><span><span class="block font-medium leading-snug">Urban Heat Island: Mechanisms, Implications, and Possible Remedies</span><span class="mt-0.5 block text-xs text-faint">Patrick E. Phelan, Kamil Elias Kaloush, Mark J. Miner et al. · 2015</span><span class="mt-1.5 block text-[13.5px] text-dim">Start with Phelan and colleagues' overview of heat island mechanisms, mitigation technologies and comparative cost-effectiveness. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">6</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">2</span><span><span class="block font-medium leading-snug">Utilising green and bluespace to mitigate urban heat island intensity</span><span class="mt-0.5 block text-xs text-faint">Kanchane Gunawardena, M.J. Wells, Tristan Kershaw · 2017</span><span class="mt-1.5 block text-[13.5px] text-dim">Learn how trees, green spaces and water bodies influence heat stress, air movement and daytime versus nighttime cooling. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">14</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">3</span><span><span class="block font-medium leading-snug">Urban heat mitigation by green and blue infrastructure: Drivers, effectiveness, and future needs</span><span class="mt-0.5 block text-xs text-faint">Prashant Kumar, Sisay E. Debele, Soheila Khalili et al. · 2024</span><span class="mt-1.5 block text-[13.5px] text-dim">Explore the broadest supplied comparison of green and blue infrastructure, covering 202 papers and 51 infrastructure types. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">10</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">4</span><span><span class="block font-medium leading-snug">The effectiveness of cool and green roofs as urban heat island mitigation strategies</span><span class="mt-0.5 block text-xs text-faint">Dan Li, Elie Bou‐Zeid, Michael Oppenheimer · 2014</span><span class="mt-1.5 block text-[13.5px] text-dim">Examine how a metropolitan atmospheric model distinguishes roof surface cooling from near-surface air cooling. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">12</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">5</span><span><span class="block font-medium leading-snug">Urban heat island mitigation by green infrastructure in European Functional Urban Areas</span><span class="mt-0.5 block text-xs text-faint">Federica Marando, Mehdi Pourpeikari Heris, Grazia Zulian et al. · 2021</span><span class="mt-1.5 block text-[13.5px] text-dim">Understand how researchers estimate citywide vegetation benefits and why the 16% tree-cover threshold needs regional qualification. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">24</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">6</span><span><span class="block font-medium leading-snug">The role of city size and urban form in the surface urban heat island</span><span class="mt-0.5 block text-xs text-faint">Bin Zhou, Diego Rybski, Jürgen P. Kropp · 2017</span><span class="mt-1.5 block text-[13.5px] text-dim">Investigate the relationship between city size, compactness, elongation and surface heat islands across 5,000 European cities. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">9</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">7</span><span><span class="block font-medium leading-snug">Evidence-based guidance on reflective pavement for urban heat mitigation in Arizona</span><span class="mt-0.5 block text-xs text-faint">Florian A. Schneider, Johny Cordova Ortiz, Jennifer Vanos et al. · 2023</span><span class="mt-1.5 block text-[13.5px] text-dim">See how a real municipal pavement pilot informs implementation decisions and the selection of heat exposure measures. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">16</span></span></span></button><button class="flex w-full gap-4 rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">8</span><span><span class="block font-medium leading-snug">A Systematic Review of Urban Heat Island (UHI) Impacts and Mitigation: Health, Equity, and Policy</span><span class="mt-0.5 block text-xs text-faint">Zhenzhu Zheng, Chng Saun Fong, Nasrin Aghamohammadi et al. · 2026</span><span class="mt-1.5 block text-[13.5px] text-dim">Finish with the health and equity evidence to connect physical cooling strategies with neighborhood vulnerability and public policy. <span class="mx-0.5 rounded bg-accent/15 px-1 text-[11.5px] font-semibold text-accent">15</span></span></span></button></div></section><section id="refs" class="mt-10 scroll-mt-14"><h2 class="label">References</h2><ol class="mt-3 space-y-2 text-[13px] text-dim"><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">1</span><span>Yunfei Li, Sebastian Schubert, Jürgen P. Kropp et al. (2020). <button class="text-left text-ink hover:text-accent">On the influence of density and morphology on the Urban Heat Island intensity</button><em>. Nature Communications</em><span class="text-faint"> · doi:10.1038/s41467-020-16461-9</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">2</span><span>Fatma Balany, A. W. M Ng, Nitin Muttil et al. (2020). <button class="text-left text-ink hover:text-accent">Green Infrastructure as an Urban Heat Island Mitigation Strategy—A Review</button><em>. Water</em><span class="text-faint"> · doi:10.3390/w12123577</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">3</span><span>Olga Palusci, Paolo Monti, Carlo Cecere et al. (2021). <button class="text-left text-ink hover:text-accent">Impact of morphological parameters on urban ventilation in compact cities: The case of the Tuscolano-Don Bosco district in Rome</button><em>. The Science of The Total Environment</em><span class="text-faint"> · doi:10.1016/j.scitotenv.2021.150490</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">4</span><span>Yihan Yin, Song Li, Xiaoyi Xing et al. (2024). <button class="text-left text-ink hover:text-accent">Cooling Benefits of Urban Tree Canopy: A Systematic Review</button><em>. Sustainability</em><span class="text-faint"> · doi:10.3390/su16124955</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">5</span><span>Haoqiu Lin, Xun Li (2025). <button class="text-left text-ink hover:text-accent">The Role of Urban Green Spaces in Mitigating the Urban Heat Island Effect: A Systematic Review from the Perspective of Types and Mechanisms</button><em>. Sustainability</em><span class="text-faint"> · doi:10.3390/su17136132</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">6</span><span>Patrick E. Phelan, Kamil Elias Kaloush, Mark J. Miner et al. (2015). <button class="text-left text-ink hover:text-accent">Urban Heat Island: Mechanisms, Implications, and Possible Remedies</button><em>. Annual Review of Environment and Resources</em><span class="text-faint"> · doi:10.1146/annurev-environ-102014-021155</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">7</span><span>Sushobhan Sen, Jeffery Raphael Roesler, Benjamin L. Ruddell et al. (2019). <button class="text-left text-ink hover:text-accent">Cool Pavement Strategies for Urban Heat Island Mitigation in Suburban Phoenix, Arizona</button><em>. Sustainability</em><span class="text-faint"> · doi:10.3390/su11164452</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">8</span><span>Dany Perwita Sari (2021). <button class="text-left text-ink hover:text-accent">A Review of How Building Mitigates the Urban Heat Island in Indonesia and Tropical Cities</button><em>. Earth</em><span class="text-faint"> · doi:10.3390/earth2030038</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">9</span><span>Bin Zhou, Diego Rybski, Jürgen P. Kropp (2017). <button class="text-left text-ink hover:text-accent">The role of city size and urban form in the surface urban heat island</button><em>. Scientific Reports</em><span class="text-faint"> · doi:10.1038/s41598-017-04242-2</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">10</span><span>Prashant Kumar, Sisay E. Debele, Soheila Khalili et al. (2024). <button class="text-left text-ink hover:text-accent">Urban heat mitigation by green and blue infrastructure: Drivers, effectiveness, and future needs</button><em>. The Innovation</em><span class="text-faint"> · doi:10.1016/j.xinn.2024.100588</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">11</span><span>Dongliang Han, Tiantian Zhang, Yuxin Qin et al. (2022). <button class="text-left text-ink hover:text-accent">A comparative review on the mitigation strategies of urban heat island (UHI): a pathway for sustainable urban development</button><em>. Climate and Development</em><span class="text-faint"> · doi:10.1080/17565529.2022.2092051</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">12</span><span>Dan Li, Elie Bou‐Zeid, Michael Oppenheimer (2014). <button class="text-left text-ink hover:text-accent">The effectiveness of cool and green roofs as urban heat island mitigation strategies</button><em>. Environmental Research Letters</em><span class="text-faint"> · doi:10.1088/1748-9326/9/5/055002</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">13</span><span>Ketaki Joshi, Ansar Khan, Prashant Anand et al. (2024). <button class="text-left text-ink hover:text-accent">Understanding the synergy between heat waves and the built environment: a three-decade systematic review informing policies for mitigating urban heat island in cities</button><em>. Sustainable Earth Reviews</em><span class="text-faint"> · doi:10.1186/s42055-024-00094-7</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">14</span><span>Kanchane Gunawardena, M.J. Wells, Tristan Kershaw (2017). <button class="text-left text-ink hover:text-accent">Utilising green and bluespace to mitigate urban heat island intensity</button><em>. The Science of The Total Environment</em><span class="text-faint"> · doi:10.1016/j.scitotenv.2017.01.158</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">15</span><span>Zhenzhu Zheng, Chng Saun Fong, Nasrin Aghamohammadi et al. (2026). <button class="text-left text-ink hover:text-accent">A Systematic Review of Urban Heat Island (UHI) Impacts and Mitigation: Health, Equity, and Policy</button><em>. Systems</em><span class="text-faint"> · doi:10.3390/systems14010082</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">16</span><span>Florian A. Schneider, Johny Cordova Ortiz, Jennifer Vanos et al. (2023). <button class="text-left text-ink hover:text-accent">Evidence-based guidance on reflective pavement for urban heat mitigation in Arizona</button><em>. Nature Communications</em><span class="text-faint"> · doi:10.1038/s41467-023-36972-5</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">17</span><span>Jia Wang, Weiqi Zhou, Min Jiao (2022). <button class="text-left text-ink hover:text-accent">Location matters: planting urban trees in the right places improves cooling</button><em>. Frontiers in Ecology and the Environment</em><span class="text-faint"> · doi:10.1002/fee.2455</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">18</span><span>Lisa Mummery Gartland (2008). <button class="text-left text-ink hover:text-accent">Heat Islands</button><em>. Routledge eBooks</em><span class="text-faint"> · doi:10.4324/9781849771559</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">19</span><span>Hashem Akbari, Ronnen Levinson, Arthur H. Rosenfeld et al. (2009). <button class="text-left text-ink hover:text-accent">Global Cooling: Policies to Cool the World and Offset Global Warming from CO2 Using Reflective Roofs and Pavements</button><em>. eScholarship (California Digital Library)</em></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">20</span><span>Kirsten Schwarz, Michail Fragkias, Christopher G. Boone et al. (2015). <button class="text-left text-ink hover:text-accent">Trees Grow on Money: Urban Tree Canopy Cover and Environmental Justice</button><em>. PLoS ONE</em><span class="text-faint"> · doi:10.1371/journal.pone.0122051</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">21</span><span>Prathap Ramamurthy, Elie Bou‐Zeid (2017). <button class="text-left text-ink hover:text-accent">Heatwaves and urban heat islands: A comparative analysis of multiple cities</button><em>. Journal of Geophysical Research Atmospheres</em><span class="text-faint"> · doi:10.1002/2016jd025357</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">22</span><span>Peng Xie, Dianfeng Liu, Yanfang Liu et al. (2020). <button class="text-left text-ink hover:text-accent">A Least Cumulative Ventilation Cost Method for Urban Ventilation Environment Analysis</button><em>. Complexity</em><span class="text-faint"> · doi:10.1155/2020/9015923</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">23</span><span>Svetlana Vujović, Bechara Haddad, Hamzé Karaky et al. (2021). <button class="text-left text-ink hover:text-accent">Urban Heat Island: Causes, Consequences, and Mitigation Measures with Emphasis on Reflective and Permeable Pavements</button><em>. CivilEng</em><span class="text-faint"> · doi:10.3390/civileng2020026</span></span></li><li class="flex gap-3"><span class="w-6 shrink-0 text-right font-mono text-faint">24</span><span>Federica Marando, Mehdi Pourpeikari Heris, Grazia Zulian et al. (2021). <button class="text-left text-ink hover:text-accent">Urban heat island mitigation by green infrastructure in European Functional Urban Areas</button><em>. Sustainable Cities and Society</em><span class="text-faint"> · doi:10.1016/j.scs.2021.103564</span></span></li></ol></section></article></main></body></html>

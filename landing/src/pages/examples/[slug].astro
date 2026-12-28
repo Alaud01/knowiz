@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro'
+import Shot from '../../components/Shot.astro'
+import { examples, type Example } from '../../data/examples'
+import { to } from '../../data/site'
+
+export const getStaticPaths = () => examples.map((example) => ({ params: { slug: example.slug }, props: { example } }))
+const { example } = Astro.props as { example: Example }
+const file = (name: string) => to(`examples/${example.slug}/${name}`)
+const shots = [
+  ['Brief', 'A cited survey of the papers.', example.images.brief],
+  ['Atlas', 'How the papers, methods and authors connect.', example.images.atlas],
+  ['Matrix', 'The studies side by side.', example.images.matrix],
+] as const
+---
+
+<Base
+  title={`${example.question} — Knowiz example`}
+  description={`What Knowiz found in ${example.papers} papers: a cited brief, a map of the field and a comparison table.`}
+>
+  <section class="wrap page">
+    <div class="eyebrow"><a href={to('examples/')}>Examples</a> / {example.field}</div>
+    <h1>{example.question}</h1>
+    <p class="lede">
+      {example.papers} papers from {example.years}, analyzed with {example.model} on <time datetime={example.date}>{example.dateLabel}</time>.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href={file('brief.html')}>Read the full Brief</a>
+      <a class="btn" href={file('matrix.csv')} download={`${example.slug}.csv`}>Download the Matrix (CSV)</a>
+    </div>
+    <p class="note">
+      This is unedited AI output based on paper abstracts. It may contain mistakes, so check the original papers before
+      relying on it.
+    </p>
+    <div class="shots">
+      {
+        shots.map(([name, text, image]) => {
+          const preview = (
+            <Shot
+              shot={image}
+              alt={`Knowiz ${name} view for “${example.question}”`}
+              widths={[640, 1100, 1600, 2200]}
+              sizes="(max-width: 1250px) 88vw, 1100px"
+            />
+          )
+          return (
+            <div>
+              <h2>{name}</h2>
+              <p>{text}</p>
+              {name === 'Brief' ? <a href={file('brief.html')} aria-label="Read the full Brief">{preview}</a> : preview}
+            </div>
+          )
+        })
+      }
+    </div>
+    <div class="actions">
+      <a class="btn primary" href={to('download/')}>Get Knowiz</a>
+      <a class="btn" href={to('examples/')}>All examples</a>
+    </div>
+  </section>
+</Base>

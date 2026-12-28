@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+import { to } from '../data/site'
+---
+
+<Base title="Page not found — Knowiz" description="This page doesn’t exist." indexed={false}>
+  <section class="wrap page">
+    <h1>Page not found</h1>
+    <p class="lede">The link may be out of date. Try the home page or browse the examples.</p>
+    <div class="actions">
+      <a class="btn primary" href={to()}>Go to home page</a>
+      <a class="btn" href={to('examples/')}>See examples</a>
+    </div>
+  </section>
+</Base>

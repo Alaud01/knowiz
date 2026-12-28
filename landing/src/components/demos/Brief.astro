@@ -1,0 +1,44 @@
+---
+import Demo from './Demo.astro'
+import { paper } from '../../data/demo'
+
+// Wording and citations are from the published Brief for this example.
+const source = paper(24)
+const takeaways = [
+  { text: 'Reflective roofs appear to be among the most cost-effective interventions. Their cooling benefits increase with coverage.', cites: [6, 12] },
+  { text: 'Planting trees where canopy cover is sparse can improve cooling efficiency and help address inequalities in heat exposure.', cites: [17, 20, 15] },
+  { text: 'Cities should evaluate daytime and nighttime conditions separately.', cites: [14] },
+]
+const [before, after] = source.tldr.split('1.07°C')
+---
+
+<Demo
+  name="brief"
+  chapters={['Read the answer', 'Question a claim', 'Check its source']}
+  label="Brief summarizes 24 papers as key takeaways. Selecting the citation beside a claim that greenery cools European cities by 1.07°C opens the study it came from, where the same figure is highlighted."
+>
+  <div class="doc">
+    <small>Literature brief · 24 papers, 2008–2026</small>
+    <h4>How cities can reduce urban heat islands</h4>
+    <div class="takeaways">
+      <b>Key takeaways</b>
+      <p class="claim">
+        Urban greenery offers substantial cooling. <span class="mark">A model covering 601 European cities estimated an average
+        benefit of 1.07°C</span>, while studies of individual green spaces report considerably larger local effects.
+        <i class="cite" data-at="cite">24</i> <i class="cite">10</i>
+      </p>
+      {takeaways.map(({ text, cites }) => <p>{text} {cites.map((id) => <><i class="cite">{id}</i>{' '}</>)}</p>)}
+    </div>
+  </div>
+  <div class="panel">
+    <small>Paper 24</small>
+    <h4>{source.title}</h4>
+    <small>{source.byline} · {source.year} · {source.citations} cites</small>
+    <small>{source.venue}</small>
+    <b>TL;DR</b>
+    <p>{before}<span class="mark">1.07°C</span>{after}</p>
+    <b>Data</b>
+    <p>{source.data.join(', ')}</p>
+    <span class="open-paper">Open paper ↗</span>
+  </div>
+</Demo>

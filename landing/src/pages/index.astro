@@ -1,0 +1,317 @@
+---
+import Base from '../layouts/Base.astro'
+import Atlas from '../components/demos/Atlas.astro'
+import Brief from '../components/demos/Brief.astro'
+import Matrix from '../components/demos/Matrix.astro'
+import '../styles/demos.css'
+import { examples } from '../data/examples'
+import { REPO, release, requirements, to } from '../data/site'
+import film from '../../video/tour.mp4?url'
+import poster from '../../video/poster.webp?url'
+import moon from '../assets/moon.avif'
+
+// The demos replay this example. See src/data/demo.ts.
+const sample = examples.find((example) => example.slug === 'urban-heat')!
+const views = [
+  {
+    name: 'Atlas',
+    question: 'What does this field look like?',
+    text: 'A map of papers, authors, methods, datasets and the citations between them. Follow a research thread, or select any node to see what it connects to.',
+    Demo: Atlas,
+  },
+  {
+    name: 'Brief',
+    question: 'What do I need to know?',
+    text: 'A readable survey with key takeaways, a timeline, open problems and a suggested reading order. Citations open the paper they came from.',
+    Demo: Brief,
+  },
+  {
+    name: 'Matrix',
+    question: 'How do the studies compare?',
+    text: 'Every paper in one table. Sort and filter it, or type your own question to add a column answered for each study.',
+    Demo: Matrix,
+  },
+]
+const steps = [
+  ['Plan', 'Your question becomes several literature searches.'],
+  ['Search', 'OpenAlex and arXiv are searched together. Semantic Scholar is optional. Duplicates are merged and the results ranked.'],
+  ['Extract', 'Each abstract is read for its problem, methods, data, findings and limitations.'],
+  ['Explore', 'Atlas, Brief and Matrix are built from that one set of papers.'],
+]
+const away = [
+  {
+    when: 'With every search',
+    name: 'Literature services',
+    text: 'Search terms and paper identifiers go to OpenAlex, arXiv and, if you turn it on, Semantic Scholar.',
+    always: true,
+  },
+  {
+    when: 'Off by default',
+    name: 'Full-text services',
+    text: 'Unpaywall receives a paper’s DOI and your contact email. LibKey opens the DOI in your browser.',
+  },
+  {
+    when: 'Off in Demo mode',
+    name: 'Your AI provider',
+    text: 'Your questions, research preferences, chat, paper details, abstracts and analysis. Knowiz asks before sending text from your PDFs.',
+  },
+]
+---
+
+<Base
+  title="Knowiz — Make sense of the literature"
+  description="Explore scholarly papers on Mac or Linux. Knowiz maps connections, writes cited briefs and compares studies side by side. Free and open source."
+>
+<section class="hero">
+        <div class="copy">
+          <h1>Make sense of<br />the literature.</h1>
+          <p>
+            Ask a research question. Knowiz finds the papers, maps how they
+            connect, and shows you where the evidence leads.
+          </p>
+          <div class="actions">
+            <a href={to('download/')} class="btn primary"
+              >Get Knowiz <span class="free">Free</span></a
+            >
+            <a href="#tour" class="btn"
+              ><svg viewBox="0 0 24 24" width="21" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path fill="currentColor" d="M10 7.5v9l7-4.5z" />
+              </svg>
+              Watch tour</a
+            >
+          </div>
+        </div>
+        <button class="motion" type="button" aria-label="Pause background motion" hidden>
+          <svg viewBox="0 0 24 24" width="16" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            <path class="play" d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      </section>
+      <section id="tour" class="wrap">
+        <div class="eyebrow">Product tour · 24 seconds</div>
+        <h2>Why do we dream?</h2>
+        <p>Follow one question from a search to the evidence behind it.</p>
+        <video
+          id="film"
+          controls
+          playsinline
+          muted
+          preload="metadata"
+          poster={poster}
+          aria-label="Knowiz product tour using sample dream research"
+          aria-describedby="transcript"
+          src={film}
+        ></video>
+        <nav class="chapters" aria-label="Video chapters">
+          <a data-start="0" href={film + "#t=0"}><small>0:00</small>Ask</a>
+          <a data-start="6" href={film + "#t=6"}
+            ><small>0:06</small>Atlas</a
+          >
+          <a data-start="12" href={film + "#t=12"}
+            ><small>0:12</small>Brief</a
+          >
+          <a data-start="18" href={film + "#t=18"}
+            ><small>0:18</small>Matrix</a
+          >
+        </nav>
+        <p id="transcript" class="sr-only">
+          The tour starts with the question “Why do we dream?” in Knowiz. Atlas
+          maps three papers on dreams, Brief summarizes their findings with
+          citations, and Matrix compares the studies side by side.
+        </p>
+      </section>
+      <section id="views" class="wrap">
+        <div class="eyebrow">One question, three views</div>
+        <h2>See the evidence<br />from every side.</h2>
+        {
+          views.map((view) => (
+            <article class="view">
+              <div>
+                <h3>{view.name}</h3>
+                <p class="ask">{view.question}</p>
+                <p>{view.text}</p>
+              </div>
+              <view.Demo />
+            </article>
+          ))
+        }
+        <p class="note">
+          Simplified demos using papers and results from one real topic,
+          “{sample.question}”
+        </p>
+        <p class="more">
+          <a href={to(`examples/${sample.slug}/`)}>Explore this example <span aria-hidden="true">→</span></a>
+          <a href={to('examples/')}>All examples <span aria-hidden="true">→</span></a>
+        </p>
+      </section>
+      <section id="how">
+        <div class="wrap">
+          <div class="eyebrow">How it works</div>
+          <h2>From question to evidence.</h2>
+          <ol class="steps">
+            {steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+          </ol>
+          <p class="note">
+            AI summaries can be wrong or incomplete. Citations link to the
+            original papers so you can check them.
+          </p>
+        </div>
+      </section>
+      <section id="library" class="wrap">
+        <div class="eyebrow">Library &amp; chat</div>
+        <h2>Keep every paper<br />within reach.</h2>
+        <div class="cards">
+          <article>
+            <h3>Bring your own PDFs</h3>
+            <p>
+              Drop in PDFs or add papers by DOI or arXiv link. Analyze a PDF
+              and check its quotes against the page they came from.
+            </p>
+          </article>
+          <article>
+            <h3>Ask follow-up questions</h3>
+            <p>
+              Chat looks things up in your topic and cites papers as it
+              answers. Changes it suggests wait for your approval.
+            </p>
+          </article>
+          <article>
+            <h3>Take it with you</h3>
+            <p>
+              Export your Library to BibTeX, RIS or CSV and carry on in your
+              citation manager or spreadsheet.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="follow">
+        <img
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+          src={moon.src}
+          alt="A sailboat crossing the sea under a crescent moon"
+          width="1536"
+          height="1024"
+        />
+        <div>
+          <div class="eyebrow">Topic updates</div>
+          <h2>Keep up with<br />the next paper.</h2>
+          <p>
+            Set a research question to repeat. When new papers appear, open the
+            update in your notebook and see what’s changed.
+          </p>
+          <a class="btn primary" href={to('download/')}>Get Knowiz</a>
+        </div>
+      </section>
+      <section id="privacy" class="wrap">
+        <div class="eyebrow">Privacy</div>
+        <h2>Know what leaves<br />your computer.</h2>
+        <p class="lede">
+          Knowiz has no account of its own and no server. It talks directly to
+          the services you choose.
+        </p>
+        <div class="flow">
+          <div class="home">
+            <h3>Stays on your computer</h3>
+            <ul>
+              {['Topics', 'Chat history', 'Notes', 'PDFs', 'Saved API keys'].map((item) => <li>{item}</li>)}
+            </ul>
+            <p>API keys are encrypted. Everything else is saved as unencrypted files.</p>
+          </div>
+          <ul class="away">
+            {away.map(({ when, name, text, always }) => (
+              <li class:list={{ always }}>
+                <span class="when">{when}</span>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="more"><a href={to('docs/privacy/')}>Read the full details <span aria-hidden="true">→</span></a></p>
+      </section>
+      <section id="faq" class="wrap">
+        <h2>
+          Questions{" "}<br />&amp; answers
+        </h2>
+        <div>
+          <details>
+            <summary>Can I try it without an AI account?</summary>
+            <p>Yes. Demo mode runs live literature searches and uses keywords to organize results. For AI-written analysis, choose ChatGPT, Codex CLI or the OpenAI API in Settings. ChatGPT needs a plan with Codex access and the Codex CLI installed. API usage is billed by OpenAI.</p>
+          </details>
+          <details>
+            <summary>What does Knowiz read?</summary>
+            <p>Knowiz searches OpenAlex and arXiv, with optional Semantic Scholar results. Topic analysis starts from paper abstracts, so check the full methods and findings in the linked studies. To work from full text, add a PDF to your Library and analyze it there.</p>
+          </details>
+          <details>
+            <summary>Where is my work saved?</summary>
+            <p>Topics, chat, notes and PDFs are stored in a folder on your computer. They are not encrypted by Knowiz. See <a href="#privacy">what leaves your computer</a> for the details.</p>
+          </details>
+          <details>
+            <summary>Does it run on Windows or Linux?</summary>
+            <p>
+              Linux, yes. Knowiz runs on 64-bit Intel and AMD computers, with a package for Ubuntu and Debian and an AppImage for other distributions. <a href={to('download/')}>See how to set it up</a>. Windows isn’t supported yet.
+            </p>
+          </details>
+          <details>
+            <summary>Can I share my findings?</summary>
+            <p>Yes. Export a Brief as a standalone HTML page, a Matrix as a CSV file, or your Library as CSV, BibTeX or RIS for a citation manager.</p>
+          </details>
+          <details>
+            <summary>Which papers are in the tour?</summary>
+            <p>
+              The sample notebook draws on{" "}
+              <a href="https://doi.org/10.1038/nn.4545"
+                >Siclari et al. on brain activity during dreams</a
+              >,{" "}
+              <a href="https://doi.org/10.1016/j.cub.2010.03.027"
+                >Wamsley et al. on learning and memory</a
+              >, and{" "}
+              <a href="https://doi.org/10.1126/science.1234330"
+                >Horikawa et al. on visual imagery during sleep</a
+              >.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="install">
+        <div>
+          <div class="eyebrow">Open source · MIT</div>
+          <h2>Get Knowiz for Mac and Linux</h2>
+          <p>
+            {
+              release
+                ? `Version ${release.version} for ${requirements}.`
+                : `For ${requirements}. Ready-made downloads aren’t available yet, so you’ll build it from source.`
+            }
+          </p>
+          <a class="btn primary" href={to('download/')}>{release ? 'Download' : 'See setup steps'}</a>
+        </div>
+        <div class="open">
+          <h3>Built in the open</h3>
+          <p>
+            Read the code, report a problem or help build what’s next. You can
+            run the tests and Demo mode without an AI account.
+          </p>
+          <ul>
+            <li><a href={REPO}>Source code ↗</a></li>
+            <li><a href={`${REPO}/issues`}>Issues ↗</a></li>
+            <li><a href={`${REPO}/blob/main/CONTRIBUTING.md`}>Contributing guide ↗</a></li>
+            <li><a href={`${REPO}#ideas-for-the-next-iteration`}>What’s next ↗</a></li>
+          </ul>
+        </div>
+      </section>
+  <script src="../scripts/hero.js"></script>
+  <script src="../scripts/film.js"></script>
+  <script src="../scripts/demos.js"></script>
+</Base>

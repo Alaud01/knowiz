@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro'
+import Terminal from '../components/Terminal.astro'
+import { REPO, files, release, requirements, to } from '../data/site'
+
+const source = `git clone https://github.com/Alaud01/knowiz.git
+cd knowiz
+npm install --global pnpm@12.27.0
+pnpm install --frozen-lockfile --filter knowiz`
+const mac = `${source}
+pnpm dev`
+const debian = `${source}
+pnpm dist:linux
+sudo apt install ./release/Knowiz-amd64.deb`
+const linux = `${source}
+pnpm dist:linux
+./release/Knowiz-x86_64.AppImage`
+---
+
+<Base
+  title="Download Knowiz for Mac and Linux"
+  description={release
+    ? `Download Knowiz ${release.version} for Mac or Linux, or build it from source.`
+    : 'Build Knowiz from source on Mac or Linux. Free and open source under the MIT license.'}
+>
+  <section class="wrap page">
+    <div class="eyebrow">Free · MIT License</div>
+    <h1>Get Knowiz for Mac and Linux</h1>
+    {
+      release ? (
+        <>
+          <p class="lede">
+            Version {release.version}, released <time datetime={release.date}>{release.date}</time>. Requires {requirements}.
+          </p>
+          <div class="builds">
+            {release.builds.map(({ file, sha256 }) => (
+              <div>
+                <h2>{files[file].label}</h2>
+                <a class="btn primary" href={to(`get/${file}`)}>
+                  Download {files[file].name.slice(files[file].name.lastIndexOf('.'))}
+                </a>
+                <div>SHA-256</div>
+                <code>{sha256}</code>
+              </div>
+            ))}
+          </div>
+          <p class="note">
+            Not sure which Mac you have? Choose Apple menu › About This Mac. A chip named M1 or later is Apple silicon.{' '}
+            <a href={`${REPO}/releases`}>Release notes ↗</a>
+          </p>
+        </>
+      ) : (
+        <p class="lede">
+          Ready-made downloads aren’t available yet. For now, you can build Knowiz from source with a few terminal commands.
+        </p>
+      )
+    }
+
+    <div class="prose">
+      <h2>{release ? 'Build from source' : 'Set it up'}</h2>
+      <p>You’ll need:</p>
+      <ul>
+        <li>A Mac with macOS 13 or later, or a 64-bit Intel or AMD computer running Linux</li>
+        <li><a href="https://nodejs.org/en/download">Node.js ↗</a> 22.13 or later</li>
+        <li><a href="https://git-scm.com/downloads">Git ↗</a></li>
+      </ul>
+      <p>If installing pnpm fails with a permission error on Linux, run that line again with <code>sudo</code> in front.</p>
+
+      <h3>On a Mac</h3>
+      <p>Run these commands. The last one opens Knowiz.</p>
+      <Terminal code={mac} />
+      <p>To open it again later, run <code>pnpm dev</code> in the <code>knowiz</code> folder.</p>
+
+      <h3>On Ubuntu or Debian</h3>
+      <p>Run these commands to build and install the package. Then open Knowiz from your app menu.</p>
+      <Terminal code={debian} />
+      <p>Tested on Ubuntu 24.04 and Debian 12. To remove it, run <code>sudo apt remove knowiz</code>.</p>
+
+      <h3>On other Linux distributions</h3>
+      <p>Run these commands to build an AppImage. The last one opens Knowiz.</p>
+      <Terminal code={linux} />
+      <p>
+        Tested on Fedora. The AppImage needs unprivileged user namespaces, which keep web content sandboxed. If your
+        system blocks them, Knowiz explains the problem instead of opening.
+      </p>
+      <p>
+        If it says it can’t mount the AppImage, install FUSE, or run{' '}
+        <code>./release/Knowiz-x86_64.AppImage --appimage-extract-and-run</code>.
+      </p>
+
+      <h2>Choose how it thinks</h2>
+      <p>
+        Knowiz starts in Demo mode. It searches real papers and organizes them by keyword, with no account needed. For
+        AI-written analysis, open Settings and choose one:
+      </p>
+      <ul>
+        <li><strong>ChatGPT:</strong> sign in with a plan that includes Codex. The Codex CLI must be installed.</li>
+        <li><strong>Codex CLI:</strong> use the login you already have in Terminal.</li>
+        <li><strong>OpenAI API:</strong> add your own key. OpenAI bills you for usage.</li>
+      </ul>
+      <p>One topic makes several AI requests, so start with a small paper limit if you’re watching costs.</p>
+
+      <h2>Need a hand?</h2>
+      <p>
+        Read the <a href={`${REPO}#readme`}>full guide ↗</a> or <a href={`${REPO}/issues`}>open an issue ↗</a>.
+      </p>
+    </div>
+  </section>
+</Base>
