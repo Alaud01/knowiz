@@ -5,7 +5,7 @@
 
   // The effect for each kind of text. An element takes the first line that matches it. See .rv in site.css.
   const effects = [
-    ['main h1, .wrap > h2, #follow h2, #faq h2, #install h2, .shots h2, .gallery h2, .builds h2, .docs .prose h2, .prose > h2', 'words'],
+    ['main h1, .wrap > h2, #follow h2, #faq h2, #install h2, .shots h2, .gallery h2, .docs .prose h2, .prose > h2', 'words'],
     ['.eyebrow, .view .ask, .chapters a, .meta, .lede, #tour > p:not(.sr-only)', 'ink'],
     // Each view's text comes in from its own side of the page.
     ['.view:nth-of-type(odd) > div:first-child > :is(h3, p)', 'left'],
