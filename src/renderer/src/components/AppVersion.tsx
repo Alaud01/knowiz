@@ -49,13 +49,12 @@ export function NewVersionNotice({ onError }: { onError: (message: string) => vo
 /** The version line in Settings, with a manual check. */
 export function VersionCheck() {
   const version = useAppVersion()
-  const [state, setState] = useState<'idle' | 'checking' | 'current' | 'failed'>('idle')
+  const [state, setState] = useState<'idle' | 'checking' | 'current' | 'failed' | 'unopened'>('idle')
   if (!version) return null
   const check = async () => {
     setState('checking')
     try {
-      await api.appVersion.check()
-      setState('current')
+      setState((await api.appVersion.check()).latest ? 'idle' : 'current')
     } catch {
       setState('failed')
     }
@@ -67,12 +66,13 @@ export function VersionCheck() {
         <div role="status" className="mt-0.5 text-xs leading-relaxed text-faint">
           {state === 'checking' ? 'Checking…'
             : state === 'failed' ? 'Could not check. Try again when you’re online.'
-              : version.latest ? `Version ${version.latest} is available.`
-                : state === 'current' ? 'You have the latest version.' : ''}
+              : state === 'unopened' ? 'Could not open the download page in your browser.'
+                : version.latest ? `Version ${version.latest} is available.`
+                  : state === 'current' ? 'You have the latest version.' : ''}
         </div>
       </div>
       {version.latest && (
-        <button className={btnSmall} onClick={() => void api.appVersion.openDownload().catch(() => setState('failed'))}>
+        <button className={btnSmall} onClick={() => void api.appVersion.openDownload().then(() => setState('idle'), () => setState('unopened'))}>
           Download <ArrowUpRight size={13} />
         </button>
       )}

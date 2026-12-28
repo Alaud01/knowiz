@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { setImmediate as tick } from 'node:timers/promises'
+import { setImmediate as tick, setTimeout as sleep } from 'node:timers/promises'
 import { loadModule } from './test-support.mjs'
 
 const { newer, releasePage, watchReleases } = loadModule('appUpdate.ts')
@@ -77,4 +77,33 @@ test('a manual check works with automatic checks off and reports failure', async
   const app = watch(t, [new Error('offline'), { tag_name: 'v1.0.0' }])
   await assert.rejects(app.releases.check(), /offline/)
   assert.deepEqual(await app.releases.check(), { current: '0.9.0', latest: '1.0.0' })
+})
+
+test('turning checks off also stops the retries of a request under way', async t => {
+  const requests = []
+  t.mock.method(globalThis, 'fetch', async (url, { signal }) => {
+    requests.push(signal)
+    return new Response('', { status: 503, headers: { 'retry-after': '0.05' } })
+  })
+  const releases = watchReleases({ current: '0.9.0', onChange() {} })
+  releases.setAutomatic(true)
+  while (!requests.length) await tick()
+  await tick()
+  releases.setAutomatic(false)
+  await sleep(150)
+  assert.equal(requests.length, 1)
+  assert.equal(requests[0].aborted, true)
+})
+
+test('a slow older answer never replaces a newer one', async t => {
+  const answers = [Promise.withResolvers(), Promise.withResolvers()]
+  const app = watch(t, answers.map(a => a.promise))
+  app.releases.setAutomatic(true)
+  const manual = app.releases.check()
+  answers[1].resolve({ tag_name: 'v1.0.0' })
+  assert.equal((await manual).latest, '1.0.0')
+  answers[0].resolve({ tag_name: 'v0.9.0' })
+  await tick()
+  assert.equal(app.releases.version().latest, '1.0.0')
+  assert.deepEqual(app.seen, ['1.0.0'])
 })
