@@ -7,23 +7,30 @@
 - Verify that a fresh profile starts in Demo mode and that Settings shows the installed tools without initiating sign-in.
 - Verify that the bundle ID belongs to your Apple developer team. Keep signing and notarization credentials in protected release secrets.
 
-## macOS checklist
+## Publish a version
 
-1. Tag a reviewed commit with a stable version such as `v1.0.0`. Run `pnpm typecheck`, `node --test scripts/*.test.mjs` and `pnpm build`.
-2. Build each supported architecture on macOS with Developer ID signing and notarization configured. Use `pnpm exec electron-builder --mac dmg --arm64 --x64` for both architectures. Verify the signatures and notarization tickets on the final builds.
-3. Run `shasum -a 256 release/Knowiz-*.dmg` after signing and stapling. Publish the hashes in the release notes beside their architecture names. Attach the DMGs and the reviewed installer script to the same GitHub release.
-4. Test on a clean Mac without Node or pnpm. Check the Finder install, terminal install, first launch, theme switching and data retention after an update.
+1. Set `version` in `package.json` and merge it to `main`.
+2. Tag that commit and push the tag: `git tag v1.0.0 && git push origin v1.0.0`. The Release workflow builds the four downloads, installs or mounts each one, checks that it opens, and drafts a GitHub release with the files and their `SHA256SUMS`. The Intel and Apple silicon builds each run on a matching Mac.
+3. Edit the draft's notes and publish it. The repository must be public, or visitors get a 404 from every download.
+4. Copy the version, date and hashes into `release` in `landing/src/data/site.ts` and merge. The website then links to the files.
+5. Check each `https://knowiz.org/get/<file>` link while signed out of GitHub, and compare a downloaded file with its hash.
 
-## Linux checklist
+To build locally instead, use `pnpm dist:mac` (add `--arm64 --x64` for both chips) and `pnpm dist:linux`. `scripts/smoke-macos.sh` and `pnpm smoke:linux` check the results.
 
-1. On a 64-bit Intel or AMD Linux machine, check out the same tag and run `pnpm dist:linux`. It writes `Knowiz-amd64.deb` and `Knowiz-x86_64.AppImage` to `release/`.
-2. Install the `.deb` on Ubuntu 24.04 or later with `sudo apt install ./release/Knowiz-amd64.deb`, then run `pnpm smoke:linux /opt/Knowiz/knowiz`. Repeat for the AppImage on a distribution that allows unprivileged user namespaces, such as Fedora. On Ubuntu, `pnpm smoke:linux --expect-refusal release/Knowiz-x86_64.AppImage` must pass. The Checks workflow covers the Ubuntu steps.
-3. Open Knowiz from the app menu. Check its icon, saving an API key, notifications, links that open the browser and data retention after an update.
-4. Run `sha256sum release/Knowiz-amd64.deb release/Knowiz-x86_64.AppImage`. Attach both files to the GitHub release and publish the hashes in its notes. The packages are not signed and do not update themselves.
+## Mac signing
+
+The Mac builds are signed ad hoc, not with an Apple Developer ID, and are not notarized. macOS blocks the first launch until the user chooses **Open Anyway** in System Settings › Privacy & Security. The Download page explains this.
+
+To remove that step, join the Apple Developer Program and add a Developer ID Application certificate and notarization credentials as protected repository secrets (`CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`). Pass them to the Mac build step and remove `CSC_IDENTITY_AUTO_DISCOVERY`. `APPLE_API_KEY` must be a path to the key file, so write the secret to a file first. Electron Builder then signs and notarizes the app. Verify with `spctl --assess --type execute -vv Knowiz.app`, then remove the notes about **Open Anyway** from the website and README.
+
+## Check by hand
+
+- **Mac:** on a Mac without Node or pnpm, install from a DMG downloaded in a browser. Check the first launch, theme switching and data retention after an update.
+- **Linux:** open Knowiz from the app menu. Check its icon, saving an API key, notifications, links that open the browser and data retention after an update. The packages are not signed and do not update themselves.
 
 ## macOS terminal install template
 
-Publish only after testing the release. Replace the tag and digest below with real values for the user's architecture. Provide separate commands for Apple silicon and Intel. The installer selects the DMG automatically, verifies the supplied checksum, checks the signature and Gatekeeper assessment, and installs to the current user's Applications folder. Existing installations must be updated manually.
+For signed and notarized builds only: the installer rejects ad-hoc signatures. Publish only after testing the release, and attach the reviewed `scripts/install-macos.sh` to it. Replace the tag and digest below with real values for the user's architecture. Provide separate commands for Apple silicon and Intel. The installer selects the DMG automatically, verifies the supplied checksum, checks the signature and Gatekeeper assessment, and installs to the current user's Applications folder. Existing installations must be updated manually.
 
 ```bash
 tag=vX.Y.Z
