@@ -33,6 +33,11 @@ test('a file that is not published goes to the Download page', async () => {
   assert.deepEqual(await visit('/get/arm64', { current: null }), page)
 })
 
+test('a page showing an older version opens again instead of downloading a different file', async () => {
+  assert.equal((await visit('/get/arm64?v=1.2.3')).location, asset)
+  assert.deepEqual(await visit('/get/arm64?v=1.2.2'), { status: 302, location: 'https://knowiz.org/download/', counted: [] })
+})
+
 test('unknown files are not found', async () => {
   for (const path of ['/get/', '/get/other', '/get/toString']) assert.equal((await visit(path)).status, 404)
 })

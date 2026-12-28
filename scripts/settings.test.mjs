@@ -19,11 +19,12 @@ test('new preferences have safe defaults, persist, and fall back one by one when
   assert.equal(defaults.textSize, 'default')
   assert.equal(defaults.recentYears, null)
   assert.equal(defaults.keepRunning, false)
+  assert.equal(defaults.checkForUpdates, true)
   assert.deepEqual(defaults.matrixColumns, [])
   assert.deepEqual(V.settings.parse(defaults), defaults)
 
   const next = V.settings.parse({
-    ...defaults, theme: 'dark', textSize: 'large', researchPreferences: '  Clinician.\nHuman trials first.  ', recentYears: 5, keepRunning: true,
+    ...defaults, theme: 'dark', textSize: 'large', researchPreferences: '  Clinician.\nHuman trials first.  ', recentYears: 5, keepRunning: true, checkForUpdates: false,
     matrixColumns: [{ label: ' Sample size ', question: 'How many?' }],
     followDefaults: { kind: 'summary', freq: 'monthly', day: 3, mday: 'last', time: '07:30', notify: true },
   })
@@ -33,7 +34,7 @@ test('new preferences have safe defaults, persist, and fall back one by one when
   store.saveSettings(next)
   assert.deepEqual(store.getSettings(), next)
 
-  writeFileSync(file, JSON.stringify({ ...next, theme: 'neon', textSize: 7, recentYears: 4, matrixColumns: 'x', followDefaults: { time: '99:00' }, keepRunning: 'yes' }))
+  writeFileSync(file, JSON.stringify({ ...next, theme: 'neon', textSize: 7, recentYears: 4, matrixColumns: 'x', followDefaults: { time: '99:00' }, keepRunning: 'yes', checkForUpdates: 'yes' }))
   assert.deepEqual(store.getSettings(), {
     ...next, theme: 'system', textSize: 'default', recentYears: null, matrixColumns: [], followDefaults: defaults.followDefaults, keepRunning: false,
   })

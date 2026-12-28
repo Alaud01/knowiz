@@ -27,6 +27,7 @@ const DEFAULTS: Settings = {
   recentYears: null,
   followDefaults: FOLLOW_DEFAULTS,
   keepRunning: false,
+  checkForUpdates: true,
   sources: { openalex: true, arxiv: true, semanticScholar: false },
 }
 
@@ -67,6 +68,7 @@ export function getSettings(): Settings {
   s.recentYears = shape.recentYears.safeParse(s.recentYears).data ?? null
   s.followDefaults = shape.followDefaults.safeParse(s.followDefaults).data ?? DEFAULTS.followDefaults
   s.keepRunning = s.keepRunning === true
+  s.checkForUpdates = s.checkForUpdates === undefined || s.checkForUpdates === true
   return { ...DEFAULTS, ...s, sources: { ...DEFAULTS.sources, ...s.sources } }
 }
 

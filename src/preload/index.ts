@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { ChatDelta, KnowizApi, ProgressEvent } from '@shared/types'
+import type { AppVersion, ChatDelta, KnowizApi, ProgressEvent } from '@shared/types'
 
 const api: KnowizApi = {
   platform: process.platform,
@@ -40,6 +40,16 @@ const api: KnowizApi = {
       const handler = (_: unknown, target: { topicId: string; editionId: string }) => cb(target)
       ipcRenderer.on('follow:open', handler)
       return () => ipcRenderer.removeListener('follow:open', handler)
+    },
+  },
+  appVersion: {
+    get: () => ipcRenderer.invoke('appVersion:get'),
+    check: () => ipcRenderer.invoke('appVersion:check'),
+    openDownload: () => ipcRenderer.invoke('appVersion:openDownload'),
+    onChange: (cb) => {
+      const handler = (_: unknown, version: AppVersion) => cb(version)
+      ipcRenderer.on('appVersion:changed', handler)
+      return () => ipcRenderer.removeListener('appVersion:changed', handler)
     },
   },
   setWindowTheme: (mode) => ipcRenderer.invoke('window:theme', mode),

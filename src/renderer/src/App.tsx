@@ -16,6 +16,7 @@ import { NotebookHeader, NotebookHistory } from './components/Notebook'
 import { TopicPrompt } from './components/TopicPrompt'
 import { TopicViews } from './components/TopicViews'
 import { FollowContext, FollowPopover, NewUpdates, toast, Toaster, type FollowTarget } from './components/Follow'
+import { NewVersionNotice } from './components/AppVersion'
 import { refreshFollows, useFollows } from './lib/follows'
 
 const icon = 'no-drag grid size-8 shrink-0 place-items-center rounded-lg text-dim hover:bg-raised'
@@ -194,6 +195,7 @@ export function App() {
               {error} ×
             </button>
           )}
+          {!current && !shelf && !preferences && <NewVersionNotice onError={setError} />}
           <ErrorBoundary key={preferences ? 'settings' : shelf ? 'library' : current?.viewKey ?? 'home'}>
             {preferences ? (
               <Settings onSaved={setSettings} />

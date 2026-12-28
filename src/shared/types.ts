@@ -32,7 +32,14 @@ export interface Settings {
   followDefaults: import('./follow').FollowDefaults
   /** Linux: stay running after the last window closes, so scheduled updates continue. */
   keepRunning: boolean
+  /** Ask GitHub about new Knowiz releases at launch and about once a day. */
+  checkForUpdates: boolean
   sources: { openalex: boolean; arxiv: boolean; semanticScholar: boolean }
+}
+
+export interface AppVersion {
+  current: string
+  latest: string | null // a later release, once one has been found
 }
 
 export interface ProviderStatus {
@@ -275,6 +282,13 @@ export interface KnowizApi {
   follows: import('./follow').FollowApi
   /** `process.platform` of the app, e.g. 'darwin'. */
   platform: string
+  /** The running version of Knowiz, and whether a later one can be downloaded. */
+  appVersion: {
+    get(): Promise<AppVersion>
+    check(): Promise<AppVersion>
+    openDownload(): Promise<void>
+    onChange(cb: (version: AppVersion) => void): () => void
+  }
   setWindowTheme(mode: 'light' | 'dark'): Promise<void>
   /** Start moving the window with the cursor (until windowDragEnd). */
   windowDragStart(): Promise<void>

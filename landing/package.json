@@ -8,7 +8,7 @@
     "build": "astro build && node scripts/check-links.mjs",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "test": "node --test worker/*.test.mjs",
+    "test": "node --test worker/*.test.mjs scripts/*.test.mjs",
     "deploy": "SITE_URL=https://knowiz.org pnpm build && wrangler deploy",
     "downloads": "wrangler d1 execute knowiz-downloads --remote --command \"SELECT day, version, file, count FROM downloads ORDER BY day DESC, file LIMIT 100\""
   },

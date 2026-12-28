@@ -1,0 +1,54 @@
+# When a release is published, points the website's download links at it. Cloudflare deploys the push.
+# Nothing is pushed unless every file can be downloaded. Running it by hand retries a failed deployment.
+name: Website release
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: website-release
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main # a release event would otherwise check out its tag
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check the latest release and update the website
+        run: |
+          gh release view --json tagName,publishedAt > "$RUNNER_TEMP/release.json"
+          tag=$(jq -r .tagName "$RUNNER_TEMP/release.json")
+          published=$(jq -r .publishedAt "$RUNNER_TEMP/release.json")
+          gh release download "$tag" --dir "$RUNNER_TEMP/files"
+          (cd "$RUNNER_TEMP/files" && sha256sum --check --strict SHA256SUMS)
+          node landing/scripts/update-release.mjs "$tag" "$published" "$RUNNER_TEMP/files/SHA256SUMS"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          node landing/scripts/check-downloads.mjs github 5
+      - name: Push the change
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --quiet; then
+            git commit -am "Point the website at Knowiz ${TAG#v}"
+          elif node landing/scripts/check-downloads.mjs live 0; then
+            exit 0
+          else
+            # An earlier push was not deployed. Cloudflare also builds a push without changes.
+            git commit --allow-empty -m "Deploy the website for Knowiz ${TAG#v} again"
+          fi
+          git pull --rebase
+          git push
+      - name: Wait until every live link reaches the release
+        run: node landing/scripts/check-downloads.mjs live 15
