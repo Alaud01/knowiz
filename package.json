@@ -16,10 +16,10 @@
     "test": "node --test scripts/*.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "audit": "pnpm audit --audit-level moderate && pnpm audit signatures",
-    "dist:mac": "electron-vite build && electron-builder --mac",
-    "dist:mac:dir": "electron-vite build && electron-builder --mac --dir",
-    "dist:linux": "electron-vite build && electron-builder --linux",
-    "dist:linux:dir": "electron-vite build && electron-builder --linux --dir",
+    "dist:mac": "electron-vite build && electron-builder --mac --publish never",
+    "dist:mac:dir": "electron-vite build && electron-builder --mac --dir --publish never",
+    "dist:linux": "electron-vite build && electron-builder --linux --publish never",
+    "dist:linux:dir": "electron-vite build && electron-builder --linux --dir --publish never",
     "smoke:linux": "node scripts/smoke-linux.mjs"
   },
   "dependencies": {
