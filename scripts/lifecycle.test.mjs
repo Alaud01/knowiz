@@ -68,7 +68,7 @@ async function startApp(collect, overrides = {}, primary = true, { env = {}, pac
   const appEvents = {}
   const scratch = { removed: 0, quits: 0, follows: { stops: 0, forgotten: [], migrated: [], stop() { this.stops++ }, forget(id) { this.forgotten.push(id) }, migrate(from, to) { this.migrated.push([from, to]) } } }
   const electron = {
-    app: { isPackaged: packaged, requestSingleInstanceLock: () => primary, whenReady: () => Promise.resolve(), on: (event, fn) => (appEvents[event] = fn), setName() {}, getAppPath: () => '/app', getLoginItemSettings: () => ({ openAtLogin: atLogin, wasOpenedAtLogin: atLogin }), quit() { scratch.quits++ }, exit(code) { scratch.exit = code }, commandLine: { hasSwitch: name => switches.includes(name) } },
+    app: { isPackaged: packaged, requestSingleInstanceLock: () => primary, whenReady: () => Promise.resolve(), on: (event, fn) => (appEvents[event] = fn), setName() {}, getVersion: () => '1.0.0', getAppPath: () => '/app', getLoginItemSettings: () => ({ openAtLogin: atLogin, wasOpenedAtLogin: atLogin }), quit() { scratch.quits++ }, exit(code) { scratch.exit = code }, commandLine: { hasSwitch: name => switches.includes(name) } },
     BrowserWindow: FakeWindow,
     clipboard: { writeText: async text => { scratch.copied = text } },
     dialog: { showErrorBox: title => { scratch.errorBox = title } },
@@ -99,6 +99,7 @@ async function startApp(collect, overrides = {}, primary = true, { env = {}, pac
     './pipelines/atlas': {},
     './pipelines/brief': {},
     './pipelines/matrix': {},
+    './appUpdate': { releasePage: version => `release:${version}`, watchReleases: ({ onChange }) => scratch.releases = { onChange, version: () => ({ current: '1.0.0', latest: '1.1.0' }), setAutomatic(on) { this.automatic = on } } },
     './follow/main': { startFollows: () => scratch.follows },
     ...overrides,
   }, { platform, env, argv, execPath: '/opt/Knowiz/knowiz' })
@@ -707,4 +708,23 @@ test('a login launch stays windowless only when the app can keep running', async
   assert.equal(mac.window(), undefined)
   mac.appEvents.activate()
   assert.ok(mac.window())
+})
+
+test('only installed builds with the setting on check for new versions by themselves', async () => {
+  let saved = { checkForUpdates: true }
+  const store = { './store': { getSettings: () => saved, saveSettings: next => saved = next } }
+  assert.equal((await startApp(null, store)).scratch.releases.automatic, false)
+  const app = await startApp(null, store, true, { packaged: true })
+  assert.equal(app.scratch.releases.automatic, true)
+  await app.ipc['settings:save']({
+    provider: 'demo', unpaywallEmail: '', libKey: false, library: null, codexModel: '', claudeCodeModel: '', openaiModel: '', anthropicModel: '',
+    maxPapers: 20, sources: { arxiv: true, openalex: true, semanticScholar: false }, checkForUpdates: false,
+  })
+  assert.equal(app.scratch.releases.automatic, false)
+
+  app.scratch.releases.onChange({ current: '1.0.0', latest: '1.1.0' })
+  assert.deepEqual(app.window().webContents.sent, [['appVersion:changed', { current: '1.0.0', latest: '1.1.0' }]])
+  app.shell.openExternal = url => { app.scratch.opened = url }
+  await app.ipc['appVersion:openDownload']()
+  assert.equal(app.scratch.opened, 'release:1.1.0')
 })

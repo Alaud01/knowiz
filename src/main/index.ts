@@ -21,11 +21,13 @@ import { atlasApply, atlasChat, runAtlas } from './pipelines/atlas'
 import { runBrief } from './pipelines/brief'
 import { addColumn, runMatrix, snowball } from './pipelines/matrix'
 import { startFollows } from './follow/main'
+import { releasePage, watchReleases } from './appUpdate'
 import { BACKGROUND_ARG, openedAtLogin, opensAtLogin, refreshLoginEntry, setOpensAtLogin } from './startup'
 
 const windowBackground = { light: '#f4f0eb', dark: '#0a0806' } // matches --bg in styles.css
 let win: BrowserWindow | null = null
 let follows: ReturnType<typeof startFollows> | null = null
+let releases: ReturnType<typeof watchReleases> | null = null
 const running = new Map<string, AbortController>()
 // Simultaneously generated views share one immutable snapshot. Drop the
 // lookup on the first completion or write; remaining jobs own their references.
@@ -212,6 +214,10 @@ function registerIpc() {
   if (!devHook('KNOWIZ_SNAPSHOT')) {
     follows = startFollows({ send, showWindow, pageReady: () => !!win && !win.isDestroyed() && !win.webContents.isLoading() })
   }
+  const watcher = releases = watchReleases({ current: app.getVersion(), onChange: (version) => send('appVersion:changed', version) })
+  handle('appVersion:get', () => watcher.version())
+  handle('appVersion:check', () => watcher.check())
+  handle('appVersion:openDownload', () => shell.openExternal(releasePage(watcher.version().latest)))
   handle('window:theme', (mode: unknown) => {
     const color = windowBackground[z.enum(['light', 'dark']).parse(mode)]
     if (!win || win.isDestroyed()) return
@@ -563,6 +569,8 @@ function applyPreferences(settings: Settings) {
   nativeTheme.themeSource = settings.theme ?? 'system'
   applyTextSize(settings.textSize)
   applyTray(process.platform !== 'darwin' && staysOpen(settings))
+  // Development builds never check on their own.
+  releases?.setAutomatic(app.isPackaged && settings.checkForUpdates)
 }
 
 // The AppImage launcher adds --no-sandbox when the system blocks user namespaces, as Ubuntu 24.04+
@@ -589,9 +597,9 @@ if (primary) app.whenReady().then(() => {
   const spec = devHook('KNOWIZ_SELFTEST')
   if (spec) return void selfTest(spec)
   const settings = store.getSettings()
+  registerIpc()
   applyPreferences(settings) // before the window, so it opens in the right theme
   refreshLoginEntry()
-  registerIpc()
   // Opened by the system at login: run scheduled updates without putting a window on screen.
   if (!(openedAtLogin() && staysOpen(settings))) createWindow()
   const dir = devHook('KNOWIZ_SNAPSHOT')

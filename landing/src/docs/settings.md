@@ -57,3 +57,8 @@ Set the starting schedule used when you follow a new topic: **Repeat** (**Weekly
 
 - **Keep running when the window is closed** (Linux only): lets scheduled updates continue after you close the window. On macOS, Knowiz always stays running in the Dock when you close its window.
 - **Open at login:** available in installed builds. Starts Knowiz with your computer so scheduled updates can run. See [Updates](/docs/updates/#run-in-the-background-and-open-at-login) for details.
+
+### New versions of Knowiz
+
+- **Check now:** asks GitHub for the latest version of Knowiz. If there is a newer one, click **Download** to open its release page.
+- **Check automatically** (on by default in installed builds): checks when Knowiz opens and about once a day, and shows a notice on Home when a new version is out. Click **Skip this version** to hide the notice until the next one. Knowiz never downloads or installs a new version itself. See [Privacy](/docs/privacy/#new-versions-of-knowiz) for what is sent.

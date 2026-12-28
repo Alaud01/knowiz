@@ -4,6 +4,7 @@ import type { Settings } from '@shared/types'
 import { DAY_NAMES, FOLLOW_DEFAULTS, type FollowDefaults } from '@shared/follow'
 import { MAX_DEFAULT_COLUMNS, MAX_PREFERENCES, SUGGESTED_COLUMNS, YEAR_WINDOWS, type YearWindow } from '@shared/preferences'
 import { api } from '@/lib/api'
+import { VersionCheck } from './AppVersion'
 import { monthDays, notificationLabel, Segmented, Toggle } from './Follow'
 
 export interface SectionProps {
@@ -252,6 +253,15 @@ export function UpdateDefaults({ s, update }: SectionProps) {
       </div>
       {mac && <p className="mt-2 text-xs text-faint">Knowiz keeps running in the Dock when you close its window, so scheduled updates continue until you quit.</p>}
       {loginError && <p role="alert" className="mt-2 text-xs text-bad">{loginError}</p>}
+
+      <h3 className="label mt-6 mb-3">New versions of Knowiz</h3>
+      <div className={card}>
+        <VersionCheck />
+        <SettingRow title="Check automatically"
+          sub="Asks GitHub for the latest version when Knowiz opens and about once a day. Nothing about you or your research is sent, but GitHub sees your IP address. You download and install new versions yourself.">
+          <Toggle on={s.checkForUpdates} label="Check for new versions automatically" onChange={(checkForUpdates) => void update({ checkForUpdates })} />
+        </SettingRow>
+      </div>
     </>
   )
 }

@@ -13,6 +13,8 @@ To read a saved topic in Claude Code, see the [optional local MCP connector](CLA
 
 Download Knowiz for Mac or Linux from [knowiz.org](https://knowiz.org/download/) or [GitHub releases](https://github.com/Alaud01/knowiz/releases). The Mac app isn't notarized by Apple yet, so the first time you open it, click **Open Anyway** in **System Settings › Privacy & Security**.
 
+Knowiz tells you when a new version is out. It asks GitHub for the latest version number when it opens and about once a day, and never downloads or installs anything itself. Turn this off under **Settings → Updates**.
+
 ## Run from source
 
 Knowiz runs on macOS 13 or later and 64-bit Intel or AMD Linux. Start in **Demo mode** to try all three views with live literature searches and keyword analysis. For model-generated results, choose a provider in **Settings**.
@@ -215,6 +217,7 @@ src/main/            Electron main process
   chat/              tool-first chat: notebook index, tool registry and budgets, bounded
                      per-turn context, OpenAI and structured tool loops, private MCP server for Codex
   pipelines/         common (plan/search/extract) + atlas, brief, matrix
+  appUpdate.ts       checks GitHub for a newer release and notifies the user
   store.ts           settings, encrypted keys, saved runs (userData/)
   follow/            followed topics: scheduler (catch-up, retries, concurrency), update research, storage, IPC + notifications
 src/preload/         typed contextBridge API

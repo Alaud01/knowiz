@@ -162,6 +162,7 @@ export const V = {
     recentYears: yearWindow.default(null),
     followDefaults: scheduleSchema.omit({ email: true }).default(FOLLOW_DEFAULTS),
     keepRunning: z.boolean().default(false),
+    checkForUpdates: z.boolean().default(true),
     sources: z.object({ openalex: z.boolean(), arxiv: z.boolean(), semanticScholar: z.boolean() }),
   }),
   runMeta: z.object({

@@ -56,6 +56,10 @@ Followed topics contact your enabled literature sources on schedule while Knowiz
 - **Unpaywall** and **LibKey** start off and never run during searches. Clicking **Check Unpaywall** sends the paper's DOI and your saved contact email to Unpaywall. Clicking **Library via LibKey** opens the DOI (and your optional numeric library ID) on LibKey in your browser. Knowiz never sends your Unpaywall email to LibKey and never reads browser sessions.
 - Clicking **Download PDF** in Library requests the PDF directly from its public HTTPS host without institutional credentials.
 
+### New versions of Knowiz
+
+Installed builds ask GitHub for the latest version number when Knowiz opens and about once a day. The request contains no account, identifier or research data, but GitHub sees your IP address, as with any website. Turn it off with **Check automatically** in [Settings](/docs/settings/#new-versions-of-knowiz).
+
 ### Optional MCP connector
 
 The local [MCP connector](/docs/mcp/) talks to Claude Code directly on your computer, without opening a network port. Tool results returned to Claude Code may be sent to Claude Code's model provider under your Claude account.
