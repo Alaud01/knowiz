@@ -107,9 +107,11 @@
     el.style.setProperty('--wait', `${Math.min(order, 7) * 80}ms`)
     el.classList.add('in')
     const moving = el.getAnimations({ subtree: true }).filter((animation) => animation.effect.target.closest('.rv') === el)
-    // Words are held in place for this width only, so finish early if it changes.
-    const width = innerWidth
-    const resized = () => innerWidth !== width && moving.forEach((animation) => animation.finish())
+    // Words are held in place for this width and font size only, so finish early if either changes. Other
+    // resizes are left alone, such as a phone's address bar hiding as the page scrolls.
+    const fit = () => `${el.clientWidth} ${getComputedStyle(el).fontSize}`
+    const before = fit()
+    const resized = () => fit() !== before && moving.forEach((animation) => animation.finish())
     if (effect === 'words') addEventListener('resize', resized)
     Promise.allSettled(moving.map((animation) => animation.finished)).then(() => {
       removeEventListener('resize', resized)
