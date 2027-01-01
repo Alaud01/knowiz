@@ -1,4 +1,4 @@
-// Text arrives as it is scrolled to, once. This runs inline before the first paint and only hides
+// Text arrives as it is scrolled to, once. This runs inline, normally before the first paint, and only hides
 // what it is about to animate, so the page is complete without JavaScript or with reduced motion.
 ;(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
@@ -34,30 +34,61 @@
     if (chosen.has(el)) el.classList.add('rv', 'rv-' + chosen.get(el))
   }
 
-  /** Wraps each word so it can move alone, and returns a function that puts the text back. */
+  /**
+   * Wraps each word so it can move alone, and returns a function that puts the text back. Words in
+   * boxes of their own lose the kerning around spaces, which can even change where a line breaks. So
+   * each is held where the plain text had it, and nothing shifts when the text is put back.
+   */
   function split(el) {
     const undo = []
+    const words = []
+    const range = document.createRange()
+    // Fixed first, so an extra line while measuring cannot move a heading that is centred.
+    el.style.height = `${el.getBoundingClientRect().height}px`
     let n = 0
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
     const texts = []
     while (walker.nextNode()) texts.push(walker.currentNode)
-    for (const text of texts) {
-      const parts = text.data.split(/(\s+)/).filter(Boolean).map((part) => {
+    // A line can break after a hyphen, so what follows one counts as a word too.
+    const pieces = texts.map((text) => {
+      let end = 0
+      return text.data.split(/(\s+|(?<=\S-)(?=\S))/).filter(Boolean).map((part) => {
+        range.setStart(text, end)
+        range.setEnd(text, (end += part.length))
+        return [part, range.getClientRects()[0]]
+      })
+    })
+    texts.forEach((text, i) => {
+      const parts = pieces[i].map(([part, place]) => {
         if (!part.trim()) return document.createTextNode(part)
         const word = document.createElement('span')
         word.className = 'word'
         word.textContent = part
         word.style.setProperty('--n', Math.min(n++, 14))
+        if (place) words.push([word, place])
         return word
       })
-      if (!parts.length) continue
+      if (!parts.length) return
       text.replaceWith(...parts)
       undo.push(() => {
         parts[0].before(text)
         for (const part of parts) part.remove()
       })
+    })
+    // Measure every word before moving any, so the page is laid out once.
+    const moves = words.map(([word, place]) => {
+      range.selectNodeContents(word)
+      const [box] = range.getClientRects()
+      return [word, place.left - box.left, place.top - box.top]
+    })
+    for (const [word, x, y] of moves) {
+      word.style.left = `${x}px`
+      word.style.top = `${y}px`
     }
-    return () => undo.forEach((put) => put())
+    return () => {
+      undo.forEach((put) => put())
+      el.style.removeProperty('height')
+    }
   }
 
   function show(el, order) {
@@ -76,7 +107,12 @@
     el.style.setProperty('--wait', `${Math.min(order, 7) * 80}ms`)
     el.classList.add('in')
     const moving = el.getAnimations({ subtree: true }).filter((animation) => animation.effect.target.closest('.rv') === el)
+    // Words are held in place for this width only, so finish early if it changes.
+    const width = innerWidth
+    const resized = () => innerWidth !== width && moving.forEach((animation) => animation.finish())
+    if (effect === 'words') addEventListener('resize', resized)
     Promise.allSettled(moving.map((animation) => animation.finished)).then(() => {
+      removeEventListener('resize', resized)
       join()
       el.classList.remove('rv', 'rv-' + effect, 'in')
       el.style.removeProperty('--wait')
@@ -90,14 +126,17 @@
       { rootMargin },
     )
   const seen = watch('0px 0px -8% 0px')
-  // Watched in reading order, so text that comes into view together arrives in that order.
-  for (const el of document.querySelectorAll('.rv')) seen.observe(el)
-
   // The last lines can never rise past that margin, so once the footer shows, being on screen is enough.
   const ending = watch('0px')
-  new IntersectionObserver(([entry], end) => {
+  const end = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     end.disconnect()
     for (const el of chosen.keys()) ending.observe(el)
-  }).observe(document.querySelector('footer'))
+  })
+  // Text only arrives once its font is settled, so that it lands where it will stay.
+  window.fontsSettled.then(() => {
+    // Watched in reading order, so text that comes into view together arrives in that order.
+    for (const el of document.querySelectorAll('.rv')) seen.observe(el)
+    end.observe(document.querySelector('footer'))
+  })
 })()

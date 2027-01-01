@@ -1,13 +1,17 @@
+/*
+ * Base.astro preloads both. If they are not here in time, scripts/fonts.js settles on the fallbacks for
+ * this page view, because swapping fonts later would move text that has already landed.
+ */
 @font-face {
   font-family: Inter;
   src: url(@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: Libre;
   src: url(@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2);
-  font-display: swap;
+  font-display: block;
 }
 * {
   box-sizing: border-box;
@@ -24,6 +28,7 @@
   --header-height: clamp(52px, 3.8vw, 64px);
   --margin: 6.2vw;
   --serif: Libre, Georgia, serif;
+  --sans: Inter, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --bg: #f4f0eb;
@@ -71,6 +76,11 @@
     --k-dataset: #a37a3b;
   }
 }
+/* Set by scripts/fonts.js. */
+:root.fallback-fonts {
+  --serif: Georgia, serif;
+  --sans: sans-serif;
+}
 /* Keep lines and hover fills distinct on tinted surfaces, as the app does. */
 #how,
 #install,
@@ -91,9 +101,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--bg);
-  font:
-    15px/1.55 Inter,
-    sans-serif;
+  font: 15px/1.55 var(--sans);
   font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
 }
@@ -1193,6 +1201,7 @@ h3 {
   }
   .rv-words .word {
     display: inline-block;
+    position: relative;
   }
   .rv-words.in .word {
     animation: rv-word 0.85s var(--ease-out) calc(var(--wait, 0s) + var(--n) * 65ms) both;

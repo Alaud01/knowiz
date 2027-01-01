@@ -235,7 +235,7 @@
   stroke: var(--bg);
   stroke-width: 4;
   paint-order: stroke;
-  font: 13px Inter, sans-serif;
+  font: 13px var(--sans);
   opacity: 0;
   transition: opacity 0.5s;
 }

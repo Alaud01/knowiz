@@ -1,8 +1,11 @@
 ---
 import '../styles/site.css'
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import libre from '@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2?url'
 import light from '../../../src/renderer/src/assets/knowiz-wordmark-light.svg?url'
 import dark from '../../../src/renderer/src/assets/knowiz-wordmark-dark.svg?url'
 import favicon from '../scripts/favicon.js?raw'
+import fonts from '../scripts/fonts.js?raw'
 import reveal from '../scripts/reveal.js?raw'
 import { REPO, to } from '../data/site'
 
@@ -31,6 +34,7 @@ const current = (href: string) => (href === active ? 'page' : undefined)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {[libre, inter].map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <link
@@ -53,6 +57,8 @@ const current = (href: string) => (href === active ? 'page' : undefined)
     {image && <meta property="og:image:height" content="630" />}
     {image && <meta property="og:image:alt" content="Knowiz. Make sense of the literature." />}
     <meta name="twitter:card" content="summary_large_image" />
+    {/* Without fonts.js to limit the wait, slow fonts would leave text invisible. Same stacks as .fallback-fonts. */}
+    <noscript><style is:inline>html:root { --serif: Georgia, serif; --sans: sans-serif; }</style></noscript>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -102,7 +108,8 @@ const current = (href: string) => (href === active ? 'page' : undefined)
         <a href={`${REPO}/blob/main/LICENSE`}>MIT License ↗</a>
       </nav>
     </footer>
-    {/* Inline, so text is prepared before it is first painted. */}
+    {/* Inline, so text is normally prepared before it is first painted. */}
+    <script is:inline set:html={fonts} />
     <script is:inline set:html={reveal} />
     <script>
       // Close the small-screen menu after choosing a link or pressing Escape.
