@@ -43,7 +43,8 @@
     const undo = []
     const words = []
     const range = document.createRange()
-    const height = el.getBoundingClientRect().height
+    // Fixed first, so an extra line while measuring cannot move a heading that is centred.
+    el.style.height = `${el.getBoundingClientRect().height}px`
     let n = 0
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
     const texts = []
@@ -84,7 +85,6 @@
       word.style.left = `${x}px`
       word.style.top = `${y}px`
     }
-    el.style.height = `${height}px`
     return () => {
       undo.forEach((put) => put())
       el.style.removeProperty('height')
