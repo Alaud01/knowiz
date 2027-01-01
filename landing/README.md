@@ -28,6 +28,7 @@ The site runs on Cloudflare (see [Hosting](#hosting)). These variables matter on
 - `src/pages/examples/reader.js.ts` bundles the app’s citation chips, contents rail and paper drawer from `../src/renderer/src/exampleBrief.tsx`. The static Brief supplies the article and app CSS. The browser adapter opens source links without Electron.
 - `src/components/demos/`: the Atlas, Brief and Matrix demos on Home. Timing is in `src/scripts/demos.js` and the papers come from the urban heat example's `matrix.csv`
 - `src/scripts/hero.js`: the moving print at the top of Home. `src/assets/hero-mask.svg` marks what moves, in the same layout as `dream.avif`, so redraw it if the artwork changes
+- `src/scripts/fonts.js`: waits up to a second for the preloaded fonts, then keeps either those or the fallbacks for the whole page view. Text reveals start after it, so late fonts never move text that has landed
 - `src/scripts/reveal.js`: text and screenshots that animate in as they are scrolled to, on every page. Screenshots wait until they have loaded. The table at the top picks an effect for each kind of text, and the effects are the `.rv` rules in `src/styles/site.css`. With reduced motion or without JavaScript, everything is simply there
 - `src/data/examples/` and `public/examples/`: exported Briefs and Matrix files as Knowiz wrote them. The capture script adds the app's dark colours to each Brief, so it follows the reader's appearance
 

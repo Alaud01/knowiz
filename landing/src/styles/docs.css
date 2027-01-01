@@ -45,7 +45,7 @@
 .docs :is(.contents, .sections) h2 {
   margin: 0 0 6px;
   color: var(--faint);
-  font: 500 12.5px/1.5 Inter, sans-serif;
+  font: 500 12.5px/1.5 var(--sans);
 }
 .docs :is(.contents, .sections) ul {
   margin: 0;
