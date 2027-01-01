@@ -38,6 +38,9 @@
    * Wraps each word so it can move alone, and returns a function that puts the text back. Words in
    * boxes of their own lose the kerning around spaces, which can even change where a line breaks. So
    * each is held where the plain text had it, and nothing shifts when the text is put back.
+   *
+   * A moving box is also painted from a whole screen pixel, while plain text can start part-way through
+   * one. So each box starts on a whole pixel, and padding holds the rest of the distance to its text.
    */
   function split(el) {
     const undo = []
@@ -79,9 +82,12 @@
     const moves = words.map(([word, place]) => {
       range.selectNodeContents(word)
       const [box] = range.getClientRects()
-      return [word, place.left - box.left, place.top - box.top]
+      const part = place.left - Math.floor(place.left * devicePixelRatio) / devicePixelRatio
+      return [word, place.left - box.left, place.top - box.top, part]
     })
-    for (const [word, x, y] of moves) {
+    for (const [word, x, y, part] of moves) {
+      word.style.paddingLeft = `${part}px`
+      word.style.marginLeft = `${-part}px`
       word.style.left = `${x}px`
       word.style.top = `${y}px`
     }
