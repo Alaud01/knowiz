@@ -57,6 +57,8 @@ const current = (href: string) => (href === active ? 'page' : undefined)
     {image && <meta property="og:image:height" content="630" />}
     {image && <meta property="og:image:alt" content="Knowiz. Make sense of the literature." />}
     <meta name="twitter:card" content="summary_large_image" />
+    {/* Without fonts.js to limit the wait, slow fonts would leave text invisible. Same stacks as .fallback-fonts. */}
+    <noscript><style is:inline>html:root { --serif: Georgia, serif; --sans: sans-serif; }</style></noscript>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -106,7 +108,7 @@ const current = (href: string) => (href === active ? 'page' : undefined)
         <a href={`${REPO}/blob/main/LICENSE`}>MIT License ↗</a>
       </nav>
     </footer>
-    {/* Inline, so text is prepared before it is first painted. */}
+    {/* Inline, so text is normally prepared before it is first painted. */}
     <script is:inline set:html={fonts} />
     <script is:inline set:html={reveal} />
     <script>

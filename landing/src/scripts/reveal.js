@@ -1,4 +1,4 @@
-// Text arrives as it is scrolled to, once. This runs inline before the first paint and only hides
+// Text arrives as it is scrolled to, once. This runs inline, normally before the first paint, and only hides
 // what it is about to animate, so the page is complete without JavaScript or with reduced motion.
 ;(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return

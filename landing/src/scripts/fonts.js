@@ -1,5 +1,5 @@
-// Settles which fonts this page view uses. Runs inline before the first paint. The fonts are preloaded, so
-// they are normally ready at once. If they fail or take too long, the page keeps its fallback fonts, since
+// Settles which fonts this page view uses. Runs inline at the end of the page. The fonts are preloaded,
+// so they are normally ready by then. If they fail or take too long, the page keeps its fallback fonts, since
 // swapping them in later would move text that is already being read. reveal.js waits for this.
 window.fontsSettled = Promise.race([
   Promise.all(['1em Inter', '1em Libre'].map((font) => document.fonts.load(font))),
